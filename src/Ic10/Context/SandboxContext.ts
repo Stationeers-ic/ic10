@@ -238,6 +238,7 @@ export class SandboxContext extends SandboxDevicesSlotBase {
 	async sleep(seconds: number): Promise<void> {}
 	yield(): void {}
 	hcf(): void {}
+	override collectErrors(): void {}
 	getDeviceReagentByPin(deviceId: number, mode: number, reagent: number): number {
 		return 0;
 	}

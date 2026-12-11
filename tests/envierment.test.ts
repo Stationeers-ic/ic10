@@ -27,6 +27,26 @@ describe("Builer", () => {
 		expect(builder.Runners.size).toBe(0);
 		expect(builder.FinishedRunners.size).toBe(0);
 	});
+	test("initializes a runner with sandbox housing", async () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [{ id: 1, code: "yield" }],
+				devices: [
+					{
+						id: 1,
+						PrefabName: "StructureCircuitHousingCompact",
+						chip: 1,
+						ports: [{ port: "default", network: "base" }],
+					},
+				],
+				networks: [{ id: "base", type: "data" }],
+			}),
+		);
+
+		expect(await builder.init()).toBe(true);
+		expect(await builder.step()).toBe(true);
+	});
 });
 
 describe("ParserV1 - Network connections", () => {

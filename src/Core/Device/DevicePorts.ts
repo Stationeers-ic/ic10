@@ -16,6 +16,7 @@ export class DevicePorts extends DeviceScope {
 	private portIndices: Map<PortType, number> = new Map();
 	private portIndexToTypes: Map<number, PortType[]> = new Map();
 	private portNetworks: Map<PortType, Network> = new Map();
+	private defaultNetwork?: Network;
 
 	private static expandCompositePort(port: PortType): PortType[] {
 		switch (port) {
@@ -116,10 +117,17 @@ export class DevicePorts extends DeviceScope {
 		this.portNetworks.set(compatiblePort, network);
 	}
 
+	public setDefaultNetwork(network: Network): void {
+		this.defaultNetwork = network;
+	}
+
 	public getNetwork(portOrindex: PortType | number | undefined = undefined): Network {
 		let port: PortType;
 		if (typeof portOrindex === "undefined") {
 			const defaultIndex = this.getDefaultPortIndex();
+			if (defaultIndex < 0 && this.defaultNetwork) {
+				return this.defaultNetwork;
+			}
 			const portTypes = this.portIndexToTypes.get(defaultIndex);
 			if (portTypes && portTypes.length > 0) {
 				port = portTypes[0];

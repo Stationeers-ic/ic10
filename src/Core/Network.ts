@@ -39,6 +39,8 @@ export class Network {
 		}
 		if (portIndex >= 0) {
 			device.ports.setNetwork(portIndex, this);
+		} else if (typeof port === "undefined") {
+			device.ports.setDefaultNetwork(this);
 		}
 	}
 
