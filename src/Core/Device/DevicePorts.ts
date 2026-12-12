@@ -12,6 +12,10 @@ export type PortEntry = {
 };
 export type PortIterator = IterableIterator<PortEntry>;
 
+const OVERLAY_PORTS: Record<string, PortType[]> = {
+	StructurePipeAnalysizer: ["Pipe Input"],
+};
+
 export class DevicePorts extends DeviceScope {
 	private portIndices: Map<PortType, number> = new Map();
 	private portIndexToTypes: Map<number, PortType[]> = new Map();
@@ -34,7 +38,11 @@ export class DevicePorts extends DeviceScope {
 	constructor(props: DeviceScopeConstructor) {
 		super(props);
 
-		this.scope.rawData?.connections.forEach((connection: PortType, index: number) => {
+		const connections = [...(this.scope.rawData?.connections ?? [])];
+		for (const port of OVERLAY_PORTS[this.scope.rawData?.PrefabName] ?? []) {
+			if (!connections.includes(port)) connections.push(port);
+		}
+		connections.forEach((connection: PortType, index: number) => {
 			const expandedPorts = DevicePorts.expandCompositePort(connection);
 			for (const port of expandedPorts) {
 				this.portIndices.set(port, index);

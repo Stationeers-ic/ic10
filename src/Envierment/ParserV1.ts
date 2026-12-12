@@ -272,7 +272,7 @@ class SerializerV1 {
 		const data: PropsSchema[] = [];
 		const ignoredProps = ["PrefabHash", "LineNumber"];
 		for (const element of device.props!) {
-			if (element.value && !ignoredProps.includes(element.logicName)) {
+			if (!ignoredProps.includes(element.logicName)) {
 				data.push({
 					name: element.logicName,
 					value: element.value,
@@ -597,6 +597,10 @@ class DeserializerV1 {
 		}
 
 		for (const slotData of deviceSchema.slots) {
+			const slotDefinition = device.rawData.slots.find((slot) => slot.SlotIndex === slotData.index);
+			if (device instanceof Housing && device.chip && slotDefinition?.SlotType === "Programmable Chip") {
+				continue;
+			}
 			const slot = device.slots!.getSlot(slotData.index);
 			if (!slot) {
 				throw new Error(

@@ -277,6 +277,7 @@ describe("ParserV1 - Housing with chip", () => {
 		expect(housing).toBeDefined();
 		expect(housing.chip).toBeDefined();
 		expect(housing.chip!.id).toBe(1);
+		expect(housing.slots!.getSlot(0)!.getItem()).toBe(chip);
 	});
 
 	test("parses housing with connected pins", () => {
@@ -536,6 +537,38 @@ describe("ParserV1 - Device properties", () => {
 		const device = builder.Devices.get(100)!;
 		expect(device).toBeDefined();
 	});
+
+	test("roundtrips initial read-only gas properties including zero", () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [],
+				networks: [],
+				devices: [
+					{
+						id: 1,
+						PrefabName: "StructureCapsuleTankGas",
+						props: [
+							{ name: "Pressure", value: 3000 },
+							{ name: "RatioOxygen", value: 0.5 },
+							{ name: "RatioNitrogen", value: 0 },
+						],
+					},
+				],
+			}),
+		);
+		const tank = builder.Devices.get(1)!;
+
+		expect(tank.props!.read("Pressure")).toBe(3000);
+		expect(tank.props!.read("RatioOxygen")).toBe(0.5);
+		expect(builder.toData().devices[0].props).toEqual(
+			expect.arrayContaining([
+				{ name: "Pressure", value: 3000 },
+				{ name: "RatioOxygen", value: 0.5 },
+				{ name: "RatioNitrogen", value: 0 },
+			]),
+		);
+	});
 });
 
 describe("ParserV1 - Composite port expansion", () => {
@@ -588,6 +621,28 @@ describe("ParserV1 - Composite port expansion", () => {
 		expect(builder.Devices.size).toBe(1);
 		const device = builder.Devices.get(100)!;
 		expect(device).toBeDefined();
+	});
+});
+
+describe("ParserV1 - Overlay ports", () => {
+	test("connects and serializes a pipe analyzer overlay port", () => {
+		const envData: EnvSchema = {
+			version: 1,
+			chips: [],
+			networks: [{ id: "pipe-net", type: "pipe" }],
+			devices: [
+				{ id: 1, PrefabName: "StructureCapsuleTankGas", ports: [{ port: "Pipe Input", network: "pipe-net" }] },
+				{ id: 2, PrefabName: "StructurePipeAnalysizer", ports: [{ port: "Pipe Input", network: "pipe-net" }] },
+			],
+		};
+		const builder = Builer.from(JSON.stringify(envData));
+
+		const analyzer = builder.Devices.get(2)!;
+		expect(analyzer.ports.getNetwork("Pipe Input").id).toBe("pipe-net");
+		expect(builder.Networks.get("pipe-net")!.devices.has(analyzer)).toBe(true);
+		expect(builder.toData().devices.find((d) => d.id === 2)?.ports).toEqual([
+			{ port: "Pipe Input", network: "pipe-net" },
+		]);
 	});
 });
 
