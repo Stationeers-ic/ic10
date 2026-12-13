@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.12] - 2026-12-13
+
+### Fixed
+
+- Error collection and environment serialization now work on Node.js 20 without Iterator Helpers
+
 ## [0.3.11] - 2026-12-13
 
 ### Fixed

@@ -245,7 +245,7 @@ export abstract class Context
 	 * Обратите внимание: ошибки уникализируются по id.
 	 */
 	get errors() {
-		return this.$errors.values().toArray();
+		return [...this.$errors.values()];
 	}
 
 	/**

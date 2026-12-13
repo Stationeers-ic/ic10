@@ -9,7 +9,7 @@ export class DeviceError extends DeviceScope {
 	 */
 	public get(): Ic10Error[] {
 		// Преобразование Map в массив
-		return this.$errors.values().toArray();
+		return [...this.$errors.values()];
 	}
 
 	/**

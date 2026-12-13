@@ -175,17 +175,15 @@ class SerializerV1 {
 	}
 
 	private stringifyNetworks(): NetworkSchema[] {
-		return this.builer.Networks.values()
-			.map((network: Network) => {
-				const props = this.serializeNetworkChannels(network);
+		return Array.from(this.builer.Networks.values(), (network: Network) => {
+			const props = this.serializeNetworkChannels(network);
 
-				return {
-					id: network.id,
-					type: network.type,
-					props: props,
-				};
-			})
-			.toArray();
+			return {
+				id: network.id,
+				type: network.type,
+				props: props,
+			};
+		});
 	}
 
 	private serializeNetworkChannels(network: Network): Array<{ name: string; value: any }> | undefined {
@@ -208,9 +206,7 @@ class SerializerV1 {
 	}
 
 	private stringifyDevices(): DeviceSchema[] {
-		return this.builer.Devices.values()
-			.map((device: Device) => this.serializeDevice(device))
-			.toArray();
+		return Array.from(this.builer.Devices.values(), (device: Device) => this.serializeDevice(device));
 	}
 
 	private serializeDevice(device: Device): HousingSchema | DeviceSchema {
