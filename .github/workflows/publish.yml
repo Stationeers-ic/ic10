@@ -99,6 +99,7 @@ jobs:
 
       - name: Publish to npm
         id: npm_publish
+        continue-on-error: true
         uses: JS-DevTools/npm-publish@v4
         with:
           token: ${{ secrets.NPM_TOKEN }}
@@ -110,11 +111,11 @@ jobs:
 
       - name: Verify npm publication
         run: |
-          for attempt in {1..30}; do
+          for attempt in {1..90}; do
             if npm view "@stationeers-ic/ic10@${{ steps.version.outputs.current_version }}" version --registry https://registry.npmjs.org; then
               exit 0
             fi
-            sleep 5
+            sleep 10
           done
           echo "Published version did not become visible in the npm registry"
           exit 1
