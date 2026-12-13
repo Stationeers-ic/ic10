@@ -109,7 +109,15 @@ jobs:
         run: echo "Published package ID = ${{ steps.npm_publish.outputs.id }}"
 
       - name: Verify npm publication
-        run: npm view "@stationeers-ic/ic10@${{ steps.version.outputs.current_version }}" version --registry https://registry.npmjs.org
+        run: |
+          for attempt in {1..30}; do
+            if npm view "@stationeers-ic/ic10@${{ steps.version.outputs.current_version }}" version --registry https://registry.npmjs.org; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published version did not become visible in the npm registry"
+          exit 1
 
       - name: Create GitHub Release
         if: steps.check_version.outputs.version_exists == 'false'
