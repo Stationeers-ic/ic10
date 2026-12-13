@@ -88,36 +88,28 @@ jobs:
         run: |
           VERSION=${{ steps.version.outputs.current_version }}
           if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            echo "Version $VERSION already has a Git tag; skipping GitHub release"
             echo "version_exists=true" >> $GITHUB_OUTPUT
           else
             echo "version_exists=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Bump version if exists
-        if: steps.check_version.outputs.version_exists == 'true'
-        run: |
-          bun pm version patch --no-git-tag-version
-          NEW_VERSION=$(bun -p "require('./package.json').version")
-          echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
-
-      - name: Commit version bump
-        if: steps.check_version.outputs.version_exists == 'true'
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Actions"
-          git add package.json
-          git commit -m "chore: bump version to $NEW_VERSION [skip ci]"
-          # ПРИНУДИТЕЛЬНЫЙ PUSH ДЛЯ ОБХОДА ПРАВИЛ
-          git push origin main --force
-          echo "Pushed version bump to main"
-
       - name: Build package
         run: bun run build
 
       - name: Publish to npm
+        id: npm_publish
         uses: JS-DevTools/npm-publish@v4
         with:
           token: ${{ secrets.NPM_TOKEN }}
+          registry: https://registry.npmjs.org
+          access: public
+
+      - name: Show npm publication result
+        run: echo "Published package ID = ${{ steps.npm_publish.outputs.id }}"
+
+      - name: Verify npm publication
+        run: npm view "@stationeers-ic/ic10@${{ steps.version.outputs.current_version }}" version --registry https://registry.npmjs.org
 
       - name: Create GitHub Release
         if: steps.check_version.outputs.version_exists == 'false'
