@@ -1,0 +1,15 @@
+# Changelog
+
+## [0.3.10] - 2026-12-13
+
+### Added
+
+- Overlay ports for Liquid Pipe Analyzer and Cable Analyzer devices
+- Regression coverage for analyzer overlays, integrated chip slots, pipe-only Filtration execution, and sleep timing
+
+### Fixed
+
+- Programmable chips now use the slot declared by device metadata, including slot 2 for Filtration
+- Legacy serialized IC entries no longer replace the real Chip object or occupy Gas Filter slots
+- Error collection works for Housing devices without a default data network while preserving portless network support
+- `sleep` converts seconds to milliseconds exactly once

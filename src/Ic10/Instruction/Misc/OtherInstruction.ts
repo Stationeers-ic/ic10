@@ -6,7 +6,7 @@ export class SleepInstruction extends Instruction {
 		return [ArgumentCalculators.anyNumber("second")];
 	}
 	public run(): void | Promise<void> {
-		const second = this.getArgumentValue("second") * 1000;
+		const second = this.getArgumentValue("second");
 		if (second > 0) {
 			return this.context.sleep(second);
 		}

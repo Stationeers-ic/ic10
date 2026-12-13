@@ -1,5 +1,6 @@
 import EventEmitter from "eventemitter3";
 import type { Chip } from "@/Core/Chip";
+import type { Device } from "@/Core/Device";
 import type { Housing } from "@/Core/Housing";
 import type { StackInterface } from "@/Core/Stack";
 import { ErrorSeverity, type Ic10Error } from "@/Ic10/Errors/Errors";
@@ -282,7 +283,11 @@ export abstract class Context
 	abstract validChip(): boolean;
 
 	public collectErrors(): void {
-		this.$housing.network.devices.forEach((device) => {
+		const devices = new Set<Device>([this.$housing, ...this.$housing.connectedDevices.values()]);
+		for (const network of this.$housing.ports.getNetworks()) {
+			for (const device of network.devices) devices.add(device);
+		}
+		devices.forEach((device) => {
 			device.errors.get().forEach((error: Ic10Error) => {
 				if (this.$executeLine) {
 					error.setLine(this.$executeLine);

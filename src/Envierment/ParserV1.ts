@@ -598,7 +598,11 @@ class DeserializerV1 {
 
 		for (const slotData of deviceSchema.slots) {
 			const slotDefinition = device.rawData.slots.find((slot) => slot.SlotIndex === slotData.index);
-			if (device instanceof Housing && device.chip && slotDefinition?.SlotType === "Programmable Chip") {
+			if (
+				device instanceof Housing &&
+				device.chip &&
+				(slotDefinition?.SlotType === "Programmable Chip" || slotData.item === "ItemIntegratedCircuit10")
+			) {
 				continue;
 			}
 			const slot = device.slots!.getSlot(slotData.index);

@@ -14,6 +14,8 @@ export type PortIterator = IterableIterator<PortEntry>;
 
 const OVERLAY_PORTS: Record<string, PortType[]> = {
 	StructurePipeAnalysizer: ["Pipe Input"],
+	StructureLiquidPipeAnalyzer: ["Pipe Liquid Input"],
+	StructureCableAnalysizer: ["Data Input", "Power Input"],
 };
 
 export class DevicePorts extends DeviceScope {
@@ -127,6 +129,12 @@ export class DevicePorts extends DeviceScope {
 
 	public setDefaultNetwork(network: Network): void {
 		this.defaultNetwork = network;
+	}
+
+	public getNetworks(): Set<Network> {
+		const networks = new Set(this.portNetworks.values());
+		if (this.defaultNetwork) networks.add(this.defaultNetwork);
+		return networks;
 	}
 
 	public getNetwork(portOrindex: PortType | number | undefined = undefined): Network {
