@@ -73,6 +73,15 @@ Tests are in `tests/`. Instruction tests auto-discover from `src/Ic10/Instructio
 
 PRs to main trigger: `bun run lint` → `bun run format:check` → `bun test`
 
+## Release Rules
+
+- Before releasing, run `bun run fix`, inspect the resulting diff, then run `bun run lint`, `bun run format:check`, and the full `bun run build`.
+- Update `version` in `package.json` according to Semantic Versioning. Do not reuse an existing Git tag or npm version.
+- Add a dated entry for the same version at the top of `CHANGELOG.md`, grouped under `Added`, `Changed`, and `Fixed` as applicable. Include all user-visible changes since the previous release.
+- Regenerate generated files through the build pipeline and review their diffs. Commit source, tests, package metadata, changelog, and relevant generated changes together.
+- Push `main` and monitor `CI and Release` to completion. The workflow tests and builds the package, publishes it to npm, and creates the `v<version>` GitHub release.
+- Update dependent repositories only after the new npm version is available. Refresh their lockfiles and run their own checks before committing.
+
 ---
 
 ## Core Patterns & Principles

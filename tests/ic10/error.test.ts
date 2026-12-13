@@ -8,4 +8,9 @@ describe("Errors", async () => {
 		expect(errors).toHaveLength(1);
 		expect(errors).toMatchSnapshot();
 	});
+
+	test("accepts zero as a define value", async () => {
+		const errors = await ValidateIc10Runner.validate("define TEST 0\nmove r0 TEST");
+		expect(errors).toHaveLength(0);
+	});
 });

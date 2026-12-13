@@ -15,6 +15,17 @@ export class DefineInstruction extends Instruction {
 		}
 		return [
 			{
+				title: "zero",
+				code: "move r0 1\ndefine TEST 0\nmove r0 TEST",
+				expected: [
+					{
+						type: "register",
+						register: 0,
+						value: 0,
+					},
+				],
+			},
+			{
 				code: "define pi 3.14\nmove r0 pi",
 				expected: [
 					{
@@ -92,7 +103,7 @@ export class DefineInstruction extends Instruction {
 				canBeDefine: false,
 				calculate: function (context, argument) {
 					const value = parseArgumentAnyNumber(context, argument);
-					if (value) {
+					if (value !== false) {
 						return new Define("const", value);
 					}
 					this.addError(

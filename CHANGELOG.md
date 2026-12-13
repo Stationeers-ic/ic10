@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.11] - 2026-12-13
+
+### Fixed
+
+- `define` now accepts zero as a constant value
+
 ## [0.3.10] - 2026-12-13
 
 ### Added
