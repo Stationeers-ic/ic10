@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.13] - 2026-12-15
+
+### Changed
+
+- Improved npm release validation and registry propagation checks
+
 ## [0.3.12] - 2026-12-13
 
 ### Fixed
