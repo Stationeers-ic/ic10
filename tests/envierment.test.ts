@@ -47,6 +47,76 @@ describe("Builer", () => {
 		expect(await builder.init()).toBe(true);
 		expect(await builder.step()).toBe(true);
 	});
+
+	test("preserves initial device properties while initializing real runners", async () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [
+					{
+						id: 1,
+						code: [
+							"alias TankPressure r0",
+							"alias FilterPressure r1",
+							"alias AirPressure r2",
+							"l TankPressure d0 Pressure",
+							"l FilterPressure d1 PressureInput",
+							"l AirPressure d2 PressureInput",
+							"yield",
+						].join("\n"),
+					},
+					{ id: 2, code: "yield" },
+				],
+				devices: [
+					{
+						id: 1,
+						PrefabName: "StructureCircuitHousingCompact",
+						chip: 1,
+						ports: [{ port: "Data Input", network: "base" }],
+						pins: [
+							{ pin: "d0", device: 2 },
+							{ pin: "d1", device: 3 },
+							{ pin: "d2", device: 4 },
+						],
+					},
+					{
+						id: 2,
+						PrefabName: "StructureCapsuleTankGas",
+						ports: [{ port: "Data Input", network: "base" }],
+						props: [{ name: "Pressure", value: 100 }],
+					},
+					{
+						id: 3,
+						PrefabName: "StructureFiltration",
+						chip: 2,
+						ports: [{ port: "Data Input", network: "base" }],
+						props: [{ name: "PressureInput", value: 200 }],
+					},
+					{
+						id: 4,
+						PrefabName: "StructureAirConditioner",
+						ports: [{ port: "Data Input", network: "base" }],
+						props: [{ name: "PressureInput", value: 300 }],
+					},
+				],
+				networks: [{ id: "base", type: "data" }],
+			}),
+		);
+
+		expect(await builder.init()).toBe(true);
+		expect(Array.from(builder.Runners.values()).flatMap((runner) => runner.realContext.errors)).toEqual([]);
+		expect(builder.Devices.get(2)!.props!.forceRead("Pressure")).toBe(100);
+		expect(builder.Devices.get(3)!.props!.forceRead("PressureInput")).toBe(200);
+		expect(builder.Devices.get(4)!.props!.forceRead("PressureInput")).toBe(300);
+
+		for (let i = 0; i < 6; i++) {
+			await builder.step();
+		}
+
+		expect(builder.Chips.get(1)!.registers.get(0)).toBe(100);
+		expect(builder.Chips.get(1)!.registers.get(1)).toBe(200);
+		expect(builder.Chips.get(1)!.registers.get(2)).toBe(300);
+	});
 });
 
 describe("ParserV1 - Network connections", () => {

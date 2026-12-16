@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.14] - 2026-12-16
+
+### Fixed
+
+- Real runner initialization preserves initial device and chip state, including Filtration and Air Conditioner properties read through housing pins
+
 ## [0.3.13] - 2026-12-15
 
 ### Changed

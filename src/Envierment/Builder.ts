@@ -61,7 +61,6 @@ export class Builer {
 			}
 
 			runner.switchContext("real");
-			runner.init();
 		}
 
 		this.initialized = true;
