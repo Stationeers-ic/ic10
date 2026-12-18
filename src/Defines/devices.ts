@@ -3677,6 +3677,309 @@ export const DEVICES: DevicesType = {
 			},
 		],
 	},
+	"329126857": {
+		id: 329126857,
+		Title: "Forge",
+		Key: "StructureForge",
+		PrefabName: "StructureForge",
+		PrefabHash: 329126857,
+		hasChip: false,
+		deviceConnectCount: 0,
+		image: "/images/0/9/09b4a87056b9b573946af06009ade647.png",
+		mods: ["Mode0", "Mode1"],
+		connections: [
+			"Chute Input",
+			"Chute Output",
+			"Connection",
+			"Connection",
+			"Pipe Input",
+			"Pipe Output",
+			"Pipe Liquid Output 2",
+			"Pipe Liquid Input 2",
+		],
+		hasMemory: false,
+		memoryAccess: null,
+		memorySize: null,
+		logicInstructions: [],
+		slots: [
+			{
+				SlotName: "Import",
+				SlotType: "Import",
+				SlotIndex: 0,
+				logic: [
+					"Class",
+					"Damage",
+					"FreeSlots",
+					"MaxQuantity",
+					"OccupantHash",
+					"Occupied",
+					"PrefabHash",
+					"Quantity",
+					"ReferenceId",
+					"SortingClass",
+					"TotalSlots",
+				],
+			},
+			{
+				SlotName: "Export",
+				SlotType: "Export",
+				SlotIndex: 1,
+				logic: [
+					"Class",
+					"Damage",
+					"FreeSlots",
+					"MaxQuantity",
+					"OccupantHash",
+					"Occupied",
+					"PrefabHash",
+					"Quantity",
+					"ReferenceId",
+					"SortingClass",
+					"TotalSlots",
+				],
+			},
+		],
+		tags: [
+			"Buildable",
+			"Connectable",
+			"Electric",
+			"HasImage",
+			"HasLogic",
+			"HasMode",
+			"HasPrefab",
+			"HasReagent",
+			"HasRecipe",
+			"HasSlot",
+			"Paintable",
+			"Structure",
+		],
+		logics: [
+			{
+				name: "Activate",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Advance",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Lock",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "On",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Open",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Setting",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "SettingInput",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "SettingInput2",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "SettingOutput",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "SettingOutput2",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Combustion",
+				permissions: ["Read"],
+			},
+			{
+				name: "Error",
+				permissions: ["Read"],
+			},
+			{
+				name: "ExportCount",
+				permissions: ["Read"],
+			},
+			{
+				name: "ImportCount",
+				permissions: ["Read"],
+			},
+			{
+				name: "Maximum",
+				permissions: ["Read"],
+			},
+			{
+				name: "Mode",
+				permissions: ["Read"],
+			},
+			{
+				name: "NameHash",
+				permissions: ["Read"],
+			},
+			{
+				name: "Power",
+				permissions: ["Read"],
+			},
+			{
+				name: "PrefabHash",
+				permissions: ["Read"],
+			},
+			{
+				name: "Pressure",
+				permissions: ["Read"],
+			},
+			{
+				name: "Ratio",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioCarbonDioxide",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioHelium",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioHydrazine",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioHydrochloricAcid",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioHydrogen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidAlcohol",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidCarbonDioxide",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidHydrazine",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidHydrochloricAcid",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidHydrogen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidMethane",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidNitrogen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidNitrousOxide",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidOxygen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidOzone",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidPollutant",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidSilanol",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioLiquidSodiumChloride",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioMethane",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioNitrogen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioNitrousOxide",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioOxygen",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioOzone",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioPollutant",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioPollutedWater",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioSilanol",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioSteam",
+				permissions: ["Read"],
+			},
+			{
+				name: "RatioWater",
+				permissions: ["Read"],
+			},
+			{
+				name: "Reagents",
+				permissions: ["Read"],
+			},
+			{
+				name: "RecipeHash",
+				permissions: ["Read"],
+			},
+			{
+				name: "ReferenceId",
+				permissions: ["Read"],
+			},
+			{
+				name: "RequiredPower",
+				permissions: ["Read"],
+			},
+			{
+				name: "Temperature",
+				permissions: ["Read"],
+			},
+			{
+				name: "TotalMoles",
+				permissions: ["Read"],
+			},
+			{
+				name: "ClearMemory",
+				permissions: ["Write"],
+			},
+		],
+	},
 	"336213101": {
 		id: 336213101,
 		Title: "Autolathe",
@@ -10728,7 +11031,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 0,
 		image: "/images/1/a/1a6cf1d46b5891b9c3f7c352d509c68f.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Data Input", "Pipe Liquid Output", "Power Input", "Chute Input"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -20664,7 +20967,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/8/d/8d0d11e1fbbaf89f56221c68b8573907.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Connection", "Pipe Input", "Pipe Input 2", "Pipe Output", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -28187,7 +28490,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/6/1/61a01c955b27562b4fb27508273aba5f.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Connection", "Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -32511,7 +32814,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/3/73f6b08862c2b569e42c662739d9e78f.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: [
 			"Connection",
 			"Connection",
@@ -34674,7 +34977,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/d/7ddae25176ae34aa2eb52abcad770565.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Connection", "Pipe Liquid Input", "Pipe Output", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -35301,7 +35604,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/3/b/3b03a44e3c9c218affa1ce1886d448aa.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Connection", "Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -35826,7 +36129,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/d/7dd09fbc4a7933dd47860e891b4913c5.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Connection", "Pipe Liquid Input", "Pipe Liquid Output", "Pipe Liquid Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -38062,6 +38365,99 @@ export const DEVICES: DevicesType = {
 			},
 			{
 				name: "Idle",
+				permissions: ["Read"],
+			},
+			{
+				name: "NameHash",
+				permissions: ["Read"],
+			},
+			{
+				name: "Power",
+				permissions: ["Read"],
+			},
+			{
+				name: "PrefabHash",
+				permissions: ["Read"],
+			},
+			{
+				name: "ReferenceId",
+				permissions: ["Read"],
+			},
+			{
+				name: "RequiredPower",
+				permissions: ["Read"],
+			},
+		],
+	},
+	"-262812196": {
+		id: -262812196,
+		Title: "Orbital Payload Bay",
+		Key: "StructureLargePayloadBay",
+		PrefabName: "StructureLargePayloadBay",
+		PrefabHash: -262812196,
+		hasChip: false,
+		deviceConnectCount: 0,
+		image: "/images/c/6/c684d7767fea7e6fb4967efd4b2a603d.png",
+		mods: [],
+		connections: ["Power Input", "Data Input"],
+		hasMemory: false,
+		memoryAccess: null,
+		memorySize: null,
+		logicInstructions: [],
+		slots: [
+			{
+				SlotName: "Payload",
+				SlotType: "Payload",
+				SlotIndex: 0,
+				logic: [
+					"Class",
+					"Damage",
+					"FreeSlots",
+					"MaxQuantity",
+					"OccupantHash",
+					"Occupied",
+					"PrefabHash",
+					"Quantity",
+					"ReferenceId",
+					"SortingClass",
+					"TotalSlots",
+				],
+			},
+		],
+		tags: [
+			"Buildable",
+			"Connectable",
+			"Electric",
+			"HasImage",
+			"HasLogic",
+			"HasPrefab",
+			"HasSlot",
+			"Paintable",
+			"Structure",
+		],
+		logics: [
+			{
+				name: "Lock",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "On",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Open",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "PositionX",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "PositionZ",
+				permissions: ["Read", "Write"],
+			},
+			{
+				name: "Error",
 				permissions: ["Read"],
 			},
 			{
@@ -45705,7 +46101,7 @@ export const DEVICES: DevicesType = {
 		hasChip: false,
 		deviceConnectCount: 0,
 		image: "/images/3/7/37da2e11f988bdebbde7243d6cd205d5.png",
-		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
+		mods: ["Idle", "Active"],
 		connections: ["Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -53569,6 +53965,7 @@ export type ModsType = (
 	| "AND"
 	| "Abs"
 	| "Acos"
+	| "Active"
 	| "Add"
 	| "AirlockCycling"
 	| "Alarm1"
@@ -53850,8 +54247,6 @@ export type ModsType = (
 	| "Whole Note"
 	| "XNOR"
 	| "XOR"
-	| "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
-	| "\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D"
 )[];
 export type HasMemoryType = boolean | null;
 export type TagsType = (

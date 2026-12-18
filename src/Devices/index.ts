@@ -165,6 +165,7 @@ import { StructureFiltration } from "./StructureFiltration";
 import { StructureFiltrationLiquid } from "./StructureFiltrationLiquid";
 import { StructureFlashingLight } from "./StructureFlashingLight";
 import { StructureFlatBench } from "./StructureFlatBench";
+import { StructureForge } from "./StructureForge";
 import { StructureFridgeBig } from "./StructureFridgeBig";
 import { StructureFridgeSmall } from "./StructureFridgeSmall";
 import { StructureFurnace } from "./StructureFurnace";
@@ -196,6 +197,7 @@ import { StructureLargeDirectHeatExchangeGastoLiquid } from "./StructureLargeDir
 import { StructureLargeDirectHeatExchangeLiquidtoLiquid } from "./StructureLargeDirectHeatExchangeLiquidtoLiquid";
 import { StructureLargeExtendableRadiator } from "./StructureLargeExtendableRadiator";
 import { StructureLargeHangerDoor } from "./StructureLargeHangerDoor";
+import { StructureLargePayloadBay } from "./StructureLargePayloadBay";
 import { StructureLargeRocketGasFuelTank } from "./StructureLargeRocketGasFuelTank";
 import { StructureLargeRocketLiquidFuelTank } from "./StructureLargeRocketLiquidFuelTank";
 import { StructureLargeSatelliteDish } from "./StructureLargeSatelliteDish";
@@ -554,6 +556,7 @@ export const DeviceClasses = [
 	StructureFiltrationLiquid,
 	StructureFlashingLight,
 	StructureFlatBench,
+	StructureForge,
 	StructureFridgeBig,
 	StructureFridgeSmall,
 	StructureFurnace,
@@ -585,6 +588,7 @@ export const DeviceClasses = [
 	StructureLargeDirectHeatExchangeLiquidtoLiquid,
 	StructureLargeExtendableRadiator,
 	StructureLargeHangerDoor,
+	StructureLargePayloadBay,
 	StructureLargeRocketGasFuelTank,
 	StructureLargeRocketLiquidFuelTank,
 	StructureLargeSatelliteDish,
@@ -951,6 +955,7 @@ export const DeviceClassesByBase = {
 		StructureExpansionValve: StructureExpansionValve,
 		StructureFlashingLight: StructureFlashingLight,
 		StructureFlatBench: StructureFlatBench,
+		StructureForge: StructureForge,
 		StructureFridgeBig: StructureFridgeBig,
 		StructureFridgeSmall: StructureFridgeSmall,
 		StructureFurnace: StructureFurnace,
@@ -982,6 +987,7 @@ export const DeviceClassesByBase = {
 		StructureLargeDirectHeatExchangeLiquidtoLiquid: StructureLargeDirectHeatExchangeLiquidtoLiquid,
 		StructureLargeExtendableRadiator: StructureLargeExtendableRadiator,
 		StructureLargeHangerDoor: StructureLargeHangerDoor,
+		StructureLargePayloadBay: StructureLargePayloadBay,
 		StructureLargeRocketGasFuelTank: StructureLargeRocketGasFuelTank,
 		StructureLargeRocketLiquidFuelTank: StructureLargeRocketLiquidFuelTank,
 		StructureLargeSatelliteDish: StructureLargeSatelliteDish,
@@ -1340,6 +1346,7 @@ export const DevicesByPrefabName = {
 	StructureFiltrationLiquid: StructureFiltrationLiquid,
 	StructureFlashingLight: StructureFlashingLight,
 	StructureFlatBench: StructureFlatBench,
+	StructureForge: StructureForge,
 	StructureFridgeBig: StructureFridgeBig,
 	StructureFridgeSmall: StructureFridgeSmall,
 	StructureFurnace: StructureFurnace,
@@ -1371,6 +1378,7 @@ export const DevicesByPrefabName = {
 	StructureLargeDirectHeatExchangeLiquidtoLiquid: StructureLargeDirectHeatExchangeLiquidtoLiquid,
 	StructureLargeExtendableRadiator: StructureLargeExtendableRadiator,
 	StructureLargeHangerDoor: StructureLargeHangerDoor,
+	StructureLargePayloadBay: StructureLargePayloadBay,
 	StructureLargeRocketGasFuelTank: StructureLargeRocketGasFuelTank,
 	StructureLargeRocketLiquidFuelTank: StructureLargeRocketLiquidFuelTank,
 	StructureLargeSatelliteDish: StructureLargeSatelliteDish,

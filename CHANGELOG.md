@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.15] - 2026-12-18
+
+### Added
+
+- Device classes and environment schema entries for Forge and Large Payload Bay
+
+### Changed
+
+- Updated game constants, devices, items, logic metadata, and translations from the latest Stationeers assets
+
 ## [0.3.14] - 2026-12-16
 
 ### Fixed
