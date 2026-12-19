@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.17] - 2026-12-19
+
+### Changed
+
+- Rebuilt the distribution with the current source and release tooling
+
 ## [0.3.16] - 2026-12-19
 
 ### Changed
