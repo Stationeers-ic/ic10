@@ -91,9 +91,10 @@ bun run upgrade
 
 ### Code Quality
 
-- `lint` - Code checking with Biome
+- `lint` - Code checking with `bun lint`
+- `check` - Type checking with `bun check`
 - `fix` - Automatic problem fixing
-- `format` - Code formatting
+- `format` - Code formatting with `bun fmt`
 
 ## 🔧 Development Process
 
@@ -191,19 +192,15 @@ The project uses a comprehensive testing system:
 
 - Autocompletion for IC10 instructions
 - Debug configuration for tests
-- Biome integration for linting
+- Bun integration for linting and formatting
 
-### Biome
+### Bun 1.5
 
-- Code formatting
-- TypeScript linting
-- Automatic problem fixing
-
-### Vite
-
-- Library building
-- TypeScript type generation
-- ESM and CommonJS support
+- Code formatting with `bun fmt`
+- TypeScript linting with `bun lint`
+- Type checking with `bun check`
+- Library builds and declarations with `bun build --library`
+- ESM, CommonJS, and UMD output
 
 ## 🏛 Used Libraries
 
@@ -217,8 +214,7 @@ The project uses a comprehensive testing system:
 - **crc-32** - Checksum calculation for device operations
 - **uuid** - Unique identifier generation for emulator entities
 - **axios** - HTTP client for data downloading
-- **vite** - Modern project build system
-- **biome** - Code formatting and linting
+- **Bun** - Library builds, formatting, linting, and type checking
 
 ## 🤝 Contributing
 
@@ -232,7 +228,7 @@ The project uses a comprehensive testing system:
 ### Code Standards
 
 - Use `bun run fix` before commit
-- Follow Biome code style
+- Follow the Bun formatter configuration in `bunfig.toml`
 - Add tests for new functionality
 - Update documentation when necessary
 

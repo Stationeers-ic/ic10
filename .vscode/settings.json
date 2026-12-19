@@ -31,18 +31,11 @@
 	},
 	"peacock.color": "#1857a4",
 	"liveServer.settings.root": "/",
-	"editor.codeActionsOnSave": {
-		"source.organizeImports.biome": "explicit",
-		"source.fixAll.biome": "explicit"
-	},
 	"typescript.preferences.importModuleSpecifier": "non-relative",
 	"javascript.preferences.importModuleSpecifier": "non-relative",
 	"typescript.tsdk": "node_modules/typescript/lib",
 	"yaml.schemas": {
 		"./src/Schemas/env.schema.json": "*.ic.yml"
-	},
-	"[js,ts,josn,jsonc]": {
-		"editor.defaultFormatter": "biomejs.biome"
 	},
 	"[html]": {
 		"editor.defaultFormatter": "vscode.html-language-features"
@@ -50,8 +43,5 @@
 	"i18n-ally.localesPaths": ["src/Languages"],
 	"i18n-ally.translate.deepl.useFreeApiEntry": true,
 	"i18n-ally.keystyle": "nested",
-	"biome.enabled": true,
-	"biome.lsp.trace.server": "messages",
-	"biome.requireConfiguration": true,
 	"i18n-ally.sourceLanguage": "en"
 }
