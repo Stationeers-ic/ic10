@@ -1,7 +1,8 @@
 import { Random } from "@stationeers-ic/exact-ic10-math";
 import EventEmitter from "eventemitter3";
+
 import type { Housing } from "@/Core/Housing";
-import { ContextSwitcher, type contextNames } from "@/Ic10/Context/ContextSwitcher";
+import { type contextNames, ContextSwitcher } from "@/Ic10/Context/ContextSwitcher";
 import { RealContext } from "@/Ic10/Context/RealContext";
 import { SandboxContext } from "@/Ic10/Context/SandboxContext";
 import { ErrorSeverity, FatalIc10Error, type Ic10Error, RuntimeIc10Error } from "@/Ic10/Errors/Errors";

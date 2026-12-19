@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { watch } from "node:fs";
 import { dirname, join, relative } from "node:path";
+
 import { Glob } from "bun";
 
 console.log("🚀 Whatching ...");

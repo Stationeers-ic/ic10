@@ -1,4 +1,5 @@
 import { createRunner } from "@tests/helpers";
+
 import { ErrorSeverity } from "@/Ic10/Errors/Errors";
 
 const code = `

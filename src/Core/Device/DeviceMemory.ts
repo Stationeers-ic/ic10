@@ -1,5 +1,6 @@
 import { DeviceScope, type DeviceScopeConstructor } from "@/Core/Device/DeviceScope";
 import { trimZerosFromEnd } from "@/helpers";
+
 import type { StackInterface } from "../Stack";
 
 export type DeviceMemoryConstructor = {

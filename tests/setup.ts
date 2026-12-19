@@ -1,4 +1,5 @@
 import { beforeAll } from "bun:test";
+
 import { Languages } from "@/Languages";
 import i18n from "@/Languages/lang";
 

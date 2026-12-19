@@ -9,12 +9,12 @@
 [![GitHub license](https://img.shields.io/github/license/Stationeers-ic/ic10.svg)](https://github.com/Stationeers-ic/ic10/blob/master/LICENSE)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Stationeers-ic/ic10/publish.yml)](https://github.com/Stationeers-ic/ic10/actions)
 <!-- [![Coverage](https://img.shields.io/codecov/c/github/Stationeers-ic/ic10.svg)](https://codecov.io/gh/Stationeers-ic/ic10) -->
+
 [![Last Commit](https://img.shields.io/github/last-commit/Stationeers-ic/ic10.svg)](https://github.com/Stationeers-ic/ic10/commits/main)
 [![Translation status](https://weblate.traineratwot.site/widget/ic10/ic10-lib/svg-badge.svg)](https://weblate.traineratwot.site/engage/ic10/)
 [![Stationeers](https://img.shields.io/badge/Stationeers-IC10-blue.svg)](https://store.steampowered.com/app/544550/Stationeers/)
 [![Bun](https://img.shields.io/badge/runtime-Bun-000.svg)](https://bun.sh)
 [![TypeScript](https://img.shields.io/badge/lang-TypeScript-blue.svg)](https://www.typescriptlang.org/)
-
 
 This project is an IC10 emulator (programming language for the game Stationeers) with a complete toolkit for development, testing, and code generation.
 
@@ -47,10 +47,12 @@ samples/                 # IC10 code examples
 ## 🛠️ Installation & Setup
 
 ### Prerequisites
+
 - [Bun](https://bun.sh) (required)
 - IDE with TypeScript support (VSCode recommended)
 
 ### Installation
+
 ```bash
 git clone <repository-url>
 cd ic10
@@ -58,6 +60,7 @@ bun install
 ```
 
 ### Development
+
 ```bash
 # Run in development mode with file watching
 bun run dev
@@ -72,12 +75,14 @@ bun run upgrade
 ## 📋 package.json Scripts
 
 ### Main Commands
+
 - `dev` - Development mode with file watching
 - `build` - Full project build
 - `test` - Run tests
 - `upgrade` - Full data update and regeneration
 
 ### Code Generation
+
 - `download` - Download latest data from server
 - `generate-device` - Generate device classes
 - `generate:index` - Update index files
@@ -85,6 +90,7 @@ bun run upgrade
 - `generate-vscode` - Update VSCode configuration
 
 ### Code Quality
+
 - `lint` - Code checking with Biome
 - `fix` - Automatic problem fixing
 - `format` - Code formatting
@@ -92,22 +98,26 @@ bun run upgrade
 ## 🔧 Development Process
 
 ### 1. Project Initialization
+
 ```bash
 bun run upgrade
 ```
 
 This script performs:
+
 - Downloading current device, instruction, and constant data
 - Generating TypeScript types and classes
 - Creating index files
 - Updating VSCode configuration
 
 ### 2. Development Mode
+
 ```bash
 bun run dev
 ```
 
 The `whatch.ts` script monitors changes and automatically:
+
 - Regenerates index files when sources change
 - Updates devices when definitions change
 - Rebuilds instruction index when instruction classes change
@@ -120,6 +130,7 @@ The `whatch.ts` script monitors changes and automatically:
 4. The system will automatically detect and add the instruction
 
 ### 4. Testing
+
 ```bash
 # Run all tests
 bun test
@@ -132,22 +143,26 @@ bun run show
 ```
 
 ## 🎯 Using the Emulator
+
 comming soon
 
 ## 🔄 Code Generation System
 
 ### Device Generation (`generate-devices.ts`)
+
 - Analyzes device data from API
 - Creates typed TypeScript classes
 - Groups devices by base types (Housing, Structure, Item)
 - Generates index files for export
 
 ### Instruction Generation (`generate-intruction-index.ts`)
+
 - Automatically discovers instruction classes
 - Creates instruction map for quick access
 - Generates TypeScript types for instruction names
 
 ### VSCode Update (`generate-vscode.ts`)
+
 - Collects instruction test information
 - Updates launch.json for debugging
 - Provides autocompletion for instruction names
@@ -155,6 +170,7 @@ comming soon
 ## 📊 Change Monitoring
 
 The `whatch.ts` system provides:
+
 - **Debounce mechanism** - Prevents multiple rebuilds
 - **Selective regeneration** - Only necessary parts on change
 - **Template support** - Different scripts for different file types
@@ -163,6 +179,7 @@ The `whatch.ts` system provides:
 ## 🧪 Testing
 
 The project uses a comprehensive testing system:
+
 - Unit tests for individual components
 - Integration tests for the IC10 emulator
 - Instruction tests with automatic discovery
@@ -171,16 +188,19 @@ The project uses a comprehensive testing system:
 ## 🔧 Configuration
 
 ### VSCode
+
 - Autocompletion for IC10 instructions
 - Debug configuration for tests
 - Biome integration for linting
 
 ### Biome
+
 - Code formatting
 - TypeScript linting
 - Automatic problem fixing
 
 ### Vite
+
 - Library building
 - TypeScript type generation
 - ESM and CommonJS support
@@ -188,10 +208,12 @@ The project uses a comprehensive testing system:
 ## 🏛 Used Libraries
 
 ### exact-ic10-math (by Aidan647)
+
 - Porting mathematical and bitwise functions from the Game (C#) to Typescript
 - **Acknowledgments**: Aidan647 for creating the exact math library that provides full calculation compatibility with Stationeers game
 
 ### Other Key Libraries
+
 - **crc-32** - Checksum calculation for device operations
 - **uuid** - Unique identifier generation for emulator entities
 - **axios** - HTTP client for data downloading
@@ -208,6 +230,7 @@ The project uses a comprehensive testing system:
 6. Create a Pull Request
 
 ### Code Standards
+
 - Use `bun run fix` before commit
 - Follow Biome code style
 - Add tests for new functionality

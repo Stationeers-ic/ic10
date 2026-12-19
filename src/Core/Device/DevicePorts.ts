@@ -41,7 +41,7 @@ export class DevicePorts extends DeviceScope {
 		super(props);
 
 		const connections = [...(this.scope.rawData?.connections ?? [])];
-		for (const port of OVERLAY_PORTS[this.scope.rawData?.PrefabName] ?? []) {
+		for (const port of OVERLAY_PORTS[this.scope.rawData?.PrefabName ?? ""] ?? []) {
 			if (!connections.includes(port)) connections.push(port);
 		}
 		connections.forEach((connection: PortType, index: number) => {

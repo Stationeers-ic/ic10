@@ -1,5 +1,4 @@
 // Auto-generated. Do not edit.
-/* eslint-disable */
 import { ItemAdvancedTablet } from "./ItemAdvancedTablet";
 import { ItemAngleGrinder } from "./ItemAngleGrinder";
 import { ItemArcWelder } from "./ItemArcWelder";
@@ -32,11 +31,11 @@ import { ItemLiquidVacuum } from "./ItemLiquidVacuum";
 import { ItemMiningBeltMkii } from "./ItemMiningBeltMkii";
 import { ItemMiningDrill } from "./ItemMiningDrill";
 import { ItemMiningDrillHeavy } from "./ItemMiningDrillHeavy";
-import { ItemMkIitoolbelt } from "./ItemMkIitoolbelt";
 import { ItemMkiiangleGrinder } from "./ItemMkiiangleGrinder";
 import { ItemMkiiarcWelder } from "./ItemMkiiarcWelder";
 import { ItemMkiidrill } from "./ItemMkiidrill";
 import { ItemMkiiminingDrill } from "./ItemMkiiminingDrill";
+import { ItemMkIitoolbelt } from "./ItemMkIitoolbelt";
 import { ItemNvg } from "./ItemNvg";
 import { ItemOreDetector } from "./ItemOreDetector";
 import { ItemPlantSampler } from "./ItemPlantSampler";
@@ -66,8 +65,8 @@ import { StructureArcFurnace } from "./StructureArcFurnace";
 import { StructureAreaPowerControl } from "./StructureAreaPowerControl";
 import { StructureAreaPowerControlReversed } from "./StructureAreaPowerControlReversed";
 import { StructureAutolathe } from "./StructureAutolathe";
-import { StructureAutoMinerSmall } from "./StructureAutoMinerSmall";
 import { StructureAutomatedOven } from "./StructureAutomatedOven";
+import { StructureAutoMinerSmall } from "./StructureAutoMinerSmall";
 import { StructureBackLiquidPressureRegulator } from "./StructureBackLiquidPressureRegulator";
 import { StructureBackPressureRegulator } from "./StructureBackPressureRegulator";
 import { StructureBasketHoop } from "./StructureBasketHoop";

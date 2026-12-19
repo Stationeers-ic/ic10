@@ -15,7 +15,14 @@ export class InstructionLine extends CommentLine {
 	public args: Argument[];
 	public instruction?: Instruction;
 
-	constructor({ contextSwitcher, position, comment, originalText, instruction, args }: InstructionLineConstructorType) {
+	constructor({
+		contextSwitcher,
+		position,
+		comment,
+		originalText,
+		instruction,
+		args,
+	}: InstructionLineConstructorType) {
 		super({ contextSwitcher, position, comment, originalText });
 		this.args = args;
 		if (!isInstructionName(instruction)) {

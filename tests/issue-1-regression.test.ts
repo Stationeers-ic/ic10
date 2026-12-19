@@ -1,4 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
+
 import type { StructureFiltration } from "@/Devices/StructureFiltration";
 import { Builer } from "@/Envierment/Builder";
 
@@ -119,7 +120,7 @@ describe("Issue #1 core regressions", () => {
 			delays.push(delay);
 			callback();
 			return 0;
-		}) as typeof setTimeout);
+		}) as unknown as typeof setTimeout);
 
 		try {
 			const runner = builder.Runners.get(1)!;

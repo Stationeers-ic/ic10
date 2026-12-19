@@ -3,6 +3,7 @@ import { Device, type DeviceConstructor } from "@/Core/Device";
 import { Ic10Error } from "@/Ic10/Errors/Errors";
 import type { Ic10Runner } from "@/Ic10/Ic10Runner";
 import i18n from "@/Languages/lang";
+
 import type { StackInterface } from "./Stack";
 
 export type SocketDeviceConstructor = {
@@ -14,7 +15,7 @@ export class Housing extends Device {
 	public readonly chip?: Chip;
 	public readonly pin_count: number;
 	public readonly connectedDevices: Map<number, Device> = new Map();
-	public declare $memory: StackInterface;
+	declare public $memory: StackInterface;
 	#runer?: Ic10Runner;
 
 	constructor(args: SocketDeviceConstructor) {

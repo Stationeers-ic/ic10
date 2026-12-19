@@ -4,6 +4,7 @@ import {
 	type InstructionArgument,
 	type InstructionTestData,
 } from "@/Ic10/Instruction/Helpers/Instruction";
+
 import type { InstructionLine } from "../Lines/InstructionLine";
 
 // Базовый класс для условных переходов

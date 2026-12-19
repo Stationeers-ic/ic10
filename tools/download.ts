@@ -1,4 +1,5 @@
 import fs from "node:fs";
+
 import generate from "@babel/generator";
 import * as t from "@babel/types";
 import axios from "axios";
@@ -302,20 +303,28 @@ function generateDevicePropertyTypes(
 		// Специальная обработка для tags
 		if (key === "tags" && Array.isArray(tagsData)) {
 			const typeAnnotation = generateTagsType(tagsData);
-			statements.push(t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)));
+			statements.push(
+				t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)),
+			);
 		}
 		// Специальная обработка для connections
 		else if (key === "connections" && uniqueConnections.length > 0) {
 			const typeAnnotation = generateUnionArrayType(uniqueConnections);
-			statements.push(t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)));
+			statements.push(
+				t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)),
+			);
 		}
 		// Специальная обработка для mods
 		else if (key === "mods" && uniqueMods.length > 0) {
 			const typeAnnotation = generateUnionArrayType(uniqueMods);
-			statements.push(t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)));
+			statements.push(
+				t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)),
+			);
 		} else {
 			const typeAnnotation = getTypeAnnotationForValue(sampleValue, true);
-			statements.push(t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)));
+			statements.push(
+				t.exportNamedDeclaration(t.tsTypeAliasDeclaration(t.identifier(typeName), null, typeAnnotation)),
+			);
 		}
 	});
 

@@ -1,4 +1,5 @@
 import EventEmitter from "eventemitter3";
+
 import type { Chip } from "@/Core/Chip";
 import type { Device } from "@/Core/Device";
 import type { Housing } from "@/Core/Housing";

@@ -2,7 +2,9 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+
 import JSON5 from "json5";
+
 import { instructions } from "@/Ic10/Instruction";
 
 console.log("🚀 Generating vscode...");

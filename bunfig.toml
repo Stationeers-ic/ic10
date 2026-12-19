@@ -3,19 +3,36 @@ preload = ["./tests/setup.ts"]
 smol = true
 # always enable coverage
 coveragePathIgnorePatterns = [
-  "src/Devices/**",
-  "src/Defines/**",
-  "tests/**",
-  "tools/**",
-  "src/Envierment/**",
-  "src/Ic10/Lines/CommentLine.ts",
-  "src/Ic10/Instruction/Misc/OtherInstruction.ts",
-  "src/Core/Device/DeviceMemory.ts",
+	"src/Devices/**",
+	"src/Defines/**",
+	"tests/**",
+	"tools/**",
+	"src/Envierment/**",
+	"src/Ic10/Lines/CommentLine.ts",
+	"src/Ic10/Instruction/Misc/OtherInstruction.ts",
+	"src/Core/Device/DeviceMemory.ts",
 ]
-coverageSkipTestFiles = true 
+coverageSkipTestFiles = true
 coverageThreshold = 0.3
 [install]
 auto = "auto"
 [run]
 shell = "bun"
 bun = true
+
+[fmt]
+endOfLine = "lf"
+printWidth = 120
+tabWidth = 4
+useTabs = true
+semi = true
+singleQuote = false
+trailingComma = "all"
+sortImports = true
+
+[lint.rules]
+no-loss-of-precision = "off"
+"@typescript-eslint/ban-ts-comment" = "off"
+"@typescript-eslint/no-explicit-any" = "off"
+"@typescript-eslint/no-non-null-assertion" = "off"
+"@typescript-eslint/no-unused-vars" = "off"

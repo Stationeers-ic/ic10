@@ -1,0 +1,7 @@
+.mimocode/
+dist/
+node_modules/
+docs/
+samples/
+tests/reports/
+src/Languages/*.json

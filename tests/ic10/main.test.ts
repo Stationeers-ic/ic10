@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { CONSTS, GROUPED_CONSTS } from "@/Defines/consts";
 import { ErrorSeverity } from "@/Ic10/Errors/Errors";
 import { Chip, codeToString, Housing, Ic10Runner, Network, RuntimeIc10Error, stringToCode } from "@/index";

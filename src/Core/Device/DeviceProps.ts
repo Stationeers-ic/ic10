@@ -7,14 +7,13 @@ import i18n from "@/Languages/lang";
 
 type prop = number | string;
 
-interface PropIterator
-	extends Iterator<{
-		logicName: string;
-		logicCode: number;
-		canRead: boolean;
-		canWrite: boolean;
-		value: number;
-	}> {
+interface PropIterator extends Iterator<{
+	logicName: string;
+	logicCode: number;
+	canRead: boolean;
+	canWrite: boolean;
+	value: number;
+}> {
 	[Symbol.iterator](): PropIterator;
 }
 

@@ -1,4 +1,5 @@
 import * as v from "valibot";
+
 import { Chip } from "@/Core/Chip";
 import type { Device } from "@/Core/Device";
 import type { PortType } from "@/Core/Device/DevicePorts";
@@ -150,7 +151,9 @@ class SerializerV1 {
 				stack_length: chip.stack_length === 512 ? undefined : chip.stack_length,
 				registers: registers.length > 0 ? registers : undefined,
 				stack: chip.memory.length > 0 ? chip.memory.toArray() : undefined,
-				code: chip.housing?.runner ? this.stringifyCode(chip.housing.runner).join("\n") : (chip?.getIc10Code() ?? ""),
+				code: chip.housing?.runner
+					? this.stringifyCode(chip.housing.runner).join("\n")
+					: (chip?.getIc10Code() ?? ""),
 				lineNumber: this.debug ? (chip?.housing?.props?.forceRead("LineNumber") ?? 0) : undefined,
 			} satisfies ChipSchema;
 			chips.push(data);
@@ -593,7 +596,7 @@ class DeserializerV1 {
 		}
 
 		for (const slotData of deviceSchema.slots) {
-			const slotDefinition = device.rawData.slots.find((slot) => slot.SlotIndex === slotData.index);
+			const slotDefinition = device.rawData.slots?.find((slot) => slot.SlotIndex === slotData.index);
 			if (
 				device instanceof Housing &&
 				device.chip &&

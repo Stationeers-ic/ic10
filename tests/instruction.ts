@@ -1,6 +1,8 @@
 import * as process from "node:process";
 import { createInterface } from "node:readline/promises";
+
 import { createRunner, type InstructionLike, logExpectation, runInstructionTest } from "@tests/helpers";
+
 import { Ic10Error } from "@/Ic10/Errors/Errors";
 import { instructions } from "@/Ic10/Instruction";
 

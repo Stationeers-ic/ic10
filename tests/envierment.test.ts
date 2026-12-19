@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { Chip } from "@/Core/Chip";
 import type { Housing } from "@/Core/Housing";
 import { Network } from "@/Core/Network";

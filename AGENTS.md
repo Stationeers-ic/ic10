@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-IC10 emulator and development toolkit for the game Stationeers. TypeScript library built with Bun and Vite.
+IC10 emulator and development toolkit for the game Stationeers. TypeScript library built with Bun library mode.
 
 ## Quick Start
 
@@ -13,15 +13,16 @@ bun test
 
 ## Essential Commands
 
-| Command | Purpose |
-|---------|---------|
-| `bun test` | Run all tests |
-| `bun run fix` | Fix lint + format issues (Biome) |
-| `bun run format` | Format code only |
-| `bun run lint` | Check lint only |
-| `bun run dev` | Development mode with file watching |
-| `bun run upgrade` | Full rebuild: download data → generate → test |
-| `bun run build` | Production build (generates → tests → vite → tsc) |
+| Command           | Purpose                                                                     |
+| ----------------- | --------------------------------------------------------------------------- |
+| `bun test`        | Run all tests                                                               |
+| `bun run fix`     | Fix lint + format issues (Bun)                                              |
+| `bun run format`  | Format code only with `bun fmt`                                             |
+| `bun run lint`    | Check lint only with `bun lint`                                             |
+| `bun run check`   | Type-check with `bun check`                                                 |
+| `bun run dev`     | Development mode with file watching                                         |
+| `bun run upgrade` | Full rebuild: download data → generate → test                               |
+| `bun run build`   | Production build (generates → tests → Bun library bundles and declarations) |
 
 ## Architecture
 
@@ -49,7 +50,8 @@ Regenerate with: `bun run generate` or `bun run upgrade`
 
 ## Code Style
 
-Biome enforces:
+Bun formatter and linter enforce:
+
 - **Indentation**: tabs
 - **Quotes**: double
 - **Line width**: 120 chars
@@ -71,7 +73,7 @@ Tests are in `tests/`. Instruction tests auto-discover from `src/Ic10/Instructio
 
 ## CI (GitHub Actions)
 
-PRs to main trigger: `bun run lint` → `bun run format:check` → `bun test`
+PRs to main trigger: `bun run lint` → `bun run format:check` → `bun run check` → `bun test`
 
 ## Release Rules
 
@@ -94,9 +96,9 @@ The emulator runs IC10 code in **two passes**:
 2. **Real pass** — executes with actual device state, register operations, jumps.
 
 ```typescript
-await runner.run();                    // sandbox pass
+await runner.run(); // sandbox pass
 runner.switchContext("real");
-await runner.run();                    // real pass
+await runner.run(); // real pass
 ```
 
 Both contexts share the same `ContextSwitcher`. The default is "sandbox".
@@ -123,14 +125,14 @@ Device (abstract)
 
 Each `Device` instantiates subsystems based on tags from `DEVICES` data:
 
-| Subsystem | Purpose | Created When |
-|-----------|---------|--------------|
-| `$ports` | Network port management | Always |
-| `$props` | Logical properties (read/write) | `HasLogic` tag |
-| `$reagents` | Chemical reagent storage | `HasReagent` tag |
-| `$memory` | Device-level memory (Stack) | `HasMemory` tag |
-| `$slots` | Equipment slot management | `HasSlot` tag |
-| `$errors` | Per-device error collection | Always |
+| Subsystem   | Purpose                         | Created When     |
+| ----------- | ------------------------------- | ---------------- |
+| `$ports`    | Network port management         | Always           |
+| `$props`    | Logical properties (read/write) | `HasLogic` tag   |
+| `$reagents` | Chemical reagent storage        | `HasReagent` tag |
+| `$memory`   | Device-level memory (Stack)     | `HasMemory` tag  |
+| `$slots`    | Equipment slot management       | `HasSlot` tag    |
+| `$errors`   | Per-device error collection     | Always           |
 
 `DeviceProps` uses `BiMap<string, number>` for property mapping and enforces read/write permissions from device data.
 
@@ -139,9 +141,9 @@ Each `Device` instantiates subsystems based on tags from `DEVICES` data:
 Every IC10 instruction extends abstract `Instruction` class:
 
 1. **`argumentList()`** — returns array of `InstructionArgument` descriptors with:
-   - `name` — for named access
-   - `canBeAlias/const/define/label` — substitution permissions
-   - `calculate(context, argument)` — parsing function
+    - `name` — for named access
+    - `canBeAlias/const/define/label` — substitution permissions
+    - `calculate(context, argument)` — parsing function
 
 2. **`run()`** — instruction logic using `getArgumentValue<T>()` for resolved values
 
@@ -150,11 +152,13 @@ Every IC10 instruction extends abstract `Instruction` class:
 4. **`static tests()`** — returns `InstructionTestData[]` for auto-discovery
 
 **Argument Resolution** (`getArgumentValue`):
+
 - Checks defines/aliases/labels/consts
 - Substitutes based on argument permissions
 - Calls `calculate()` for final parsing (number, register, device pin, logic enum)
 
 **Argument Calculators** (`ArgumentCalculators`):
+
 - `anyNumber()` — decimal, `$hex`, `%binary`, `HASH()`, `STR()`, constants
 - `registerLink()` — `rN` (direct), `rrN` (recursive/pointer chain)
 - `devicePin()` / `deviceId()` — `dN`, `db`, `dN:port`, `drN`, `drrN`
@@ -162,6 +166,7 @@ Every IC10 instruction extends abstract `Instruction` class:
 - `jumpTarget()` — number or label
 
 **Instruction Categories**:
+
 - **Math** — `add`, `sub`, `mul`, `div`, `abs`, `sqrt`, `sin`, `cos`, `and`, `or`, `xor` (uses exact-ic10-math for game-accurate precision)
 - **Jump** — `j`, `jal` (writes RA), `jr` (relative), conditional `je/jne/jgt/jlt/jge/jle`
 - **Condition** — `seq/sne/sgt/slt` (set 1/0), `beq/bne/bgt/...` (branch), `bal/...` (branch-and-link), `sel` (ternary)
@@ -195,6 +200,7 @@ static tests(): InstructionTestData[] {
 Test runner auto-discovers all instruction tests. Tests run in dual context (sandbox + real).
 
 **Test Data Structure**:
+
 - `code` — IC10 source (string or array)
 - `devices` — test devices to connect (pin, id, device instance)
 - `expected` — register values, device properties, stack values, next line index
@@ -202,21 +208,22 @@ Test runner auto-discovers all instruction tests. Tests run in dual context (san
 
 ### 7. Code Generation (tools/)
 
-| Script | Produces |
-|--------|----------|
-| `generate-devices.ts` | Device classes using Babel AST |
-| `generate-index.ts` | `src/index.ts` barrel exports |
+| Script                         | Produces                                              |
+| ------------------------------ | ----------------------------------------------------- |
+| `generate-devices.ts`          | Device classes using Babel AST                        |
+| `generate-index.ts`            | `src/index.ts` barrel exports                         |
 | `generate-intruction-index.ts` | `instructions` map in `src/Ic10/Instruction/index.ts` |
-| `generate-schema.ts` | `env.schema.json` from valibot |
-| `generate-vscode.ts` | VS Code language config |
-| `generate-langs.ts` | i18n language files |
-| `download.ts` | Fetches game data from API → `src/Defines/` |
+| `generate-schema.ts`           | `env.schema.json` from valibot                        |
+| `generate-vscode.ts`           | VS Code language config                               |
+| `generate-langs.ts`            | i18n language files                                   |
+| `download.ts`                  | Fetches game data from API → `src/Defines/`           |
 
 Device generation uses **Babel AST** (not string templates) to ensure syntactically correct output.
 
 ### 8. Event-Driven Architecture
 
 Both `Ic10Runner` and `Context` extend `EventEmitter` with granular events:
+
 - `run`, `step`, `stepEnd`, `contextSwitch`
 - `error`, `fatalError`, `stop`
 - Register read/write, stack push/pop, device parameter read/write
@@ -225,11 +232,11 @@ Enables external tools (IDEs, debuggers) to observe execution without modifying 
 
 ### 9. Error Severity Levels
 
-| Level | Behavior |
-|-------|----------|
-| Weak | Info only |
-| Warning | Accumulated for reporting |
-| Strong | Program-breaking |
+| Level    | Behavior                    |
+| -------- | --------------------------- |
+| Weak     | Info only                   |
+| Warning  | Accumulated for reporting   |
+| Strong   | Program-breaking            |
 | Critical | Halts execution immediately |
 
 ### 10. Deterministic Randomness
@@ -239,6 +246,7 @@ Per-runner and per-line random seeds ensure reproducible results across sandbox 
 ### 11. Context Inheritance Chain
 
 RealContext uses 10+ level inheritance:
+
 ```
 Context → ExecutionBase → DefinesBase → MemoryBase → DeviceHelpers
 → DevicesByPinBase → StackBase → DevicesByHashBase → DevicesByHashAndNameBase
@@ -259,15 +267,15 @@ Each layer adds one interface implementation (interface segregation).
 
 ```json
 {
-    "main": "./dist/ic10.cjs.js",    // CommonJS
-    "module": "./dist/index.js",      // ESM
-    "types": "./dist/index.d.ts"      // TypeScript declarations
+	"main": "./ic10.cjs", // CommonJS in the generated dist package
+	"module": "./index.js", // ESM
+	"types": "./index.d.ts" // TypeScript declarations
 }
 ```
 
 ## Gotchas
 
-- `bun run build` requires full generation cycle — use `bun run build` not `vite build` alone
+- `bun run build` requires the full generation cycle; `bun build --library` writes the publishable package into `dist/`
 - `src/index.ts` is auto-generated — manual edits get overwritten
 - `bun run upgrade` downloads data from external API — may fail if network is unavailable
 - Instruction `end()` returning `true` prevents double PC advancement

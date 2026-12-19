@@ -1,5 +1,3 @@
-// Auto-generated file - DO NOT EDIT MANUALLY
-
 import {
 	BapalInstruction,
 	BapInstruction,
@@ -87,13 +85,13 @@ import {
 	GetdInstruction,
 	GetInstruction,
 	LbInstruction,
+	lbnInstruction,
 	LbnsInstruction,
 	LbsInstruction,
 	LdInstruction,
 	LInstruction,
 	LrInstruction,
 	LsInstruction,
-	lbnInstruction,
 	PutdInstruction,
 	PutInstruction,
 	RmapInstruction,
@@ -105,6 +103,7 @@ import {
 	SsInstruction,
 } from "@/Ic10/Instruction/Device";
 import { JalInstruction, JInstruction, jrInstruction } from "@/Ic10/Instruction/Jump";
+// Auto-generated file - DO NOT EDIT MANUALLY
 import {
 	AbsInstruction,
 	AcosInstruction,

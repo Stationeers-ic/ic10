@@ -1,4 +1,4 @@
-import { Devices, LogicBatchMethod, LogicReagentMode, LogicSlot, Logics, Reagents } from "@/Defines/data";
+import { Devices, LogicBatchMethod, LogicReagentMode, Logics, LogicSlot, Reagents } from "@/Defines/data";
 import type { Context } from "@/Ic10/Context/Context";
 import { ErrorSeverity, TypeIc10Error } from "@/Ic10/Errors/Errors";
 import { getDevicePin, getRegister, parseArgumentAnyNumber } from "@/Ic10/Helpers/ArgumentParse";
@@ -103,7 +103,11 @@ export const ValueCalculators = {
 		const value = parseArgumentAnyNumber(context, argument);
 		return value !== false
 			? value
-			: ErrorHandlers.handleError(context, argument, i18n.t("error.invalid_argument_number_or_register_or_const"));
+			: ErrorHandlers.handleError(
+					context,
+					argument,
+					i18n.t("error.invalid_argument_number_or_register_or_const"),
+				);
 	},
 
 	calculateRegister: (context: Context, argument: Argument) => {
@@ -295,13 +299,15 @@ export const ArgumentCalculators = {
 	logicBatchMethod: (name?: string) => ({
 		name,
 		...BaseConfigs.Enum,
-		calculate: (context: Context, argument: Argument) => ValueCalculators.calculateLogicBatchMethod(context, argument),
+		calculate: (context: Context, argument: Argument) =>
+			ValueCalculators.calculateLogicBatchMethod(context, argument),
 	}),
 
 	logicReagentMode: (name?: string) => ({
 		name,
 		...BaseConfigs.Enum,
-		calculate: (context: Context, argument: Argument) => ValueCalculators.calculateLogicReagentMode(context, argument),
+		calculate: (context: Context, argument: Argument) =>
+			ValueCalculators.calculateLogicReagentMode(context, argument),
 	}),
 	reagentHash: (name?: string) => ({
 		name,

@@ -148,7 +148,12 @@ abstract class SandboxDevicesByHashAndNameBase
 		return 0;
 	}
 
-	override deviceBatchWriteByHashAndName(deviceHash: number, deviceName: number, param: number, value: number): void {}
+	override deviceBatchWriteByHashAndName(
+		deviceHash: number,
+		deviceName: number,
+		param: number,
+		value: number,
+	): void {}
 }
 
 // =============================================

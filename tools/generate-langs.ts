@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+
 import generate from "@babel/generator";
 import * as t from "@babel/types";
 import { glob } from "glob";
@@ -50,7 +51,9 @@ export async function generateLangIndex({
 
 	// Создаем export const Languages = { ... }
 	const exportDeclaration = t.exportNamedDeclaration(
-		t.variableDeclaration("const", [t.variableDeclarator(t.identifier("Languages"), t.objectExpression(properties))]),
+		t.variableDeclaration("const", [
+			t.variableDeclarator(t.identifier("Languages"), t.objectExpression(properties)),
+		]),
 	);
 
 	const program = t.program([...imports, exportDeclaration]);

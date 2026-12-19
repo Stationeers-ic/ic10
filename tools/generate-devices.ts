@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+
 import generate from "@babel/generator";
 import * as t from "@babel/types";
 import { toPascalCase } from "js-convert-case";
+
 import { DEVICES, type DeviceType } from "@/index";
 
 console.log("🚀 Generating devices...");
@@ -213,7 +215,9 @@ class ClassGeneratorImpl implements ClassGenerator {
 			const classConstructor = this.classBody.body[constructorIndex] as t.ClassMethod;
 			const superStatementIndex = classConstructor.body.body.findIndex(
 				(stmt) =>
-					t.isExpressionStatement(stmt) && t.isCallExpression(stmt.expression) && t.isSuper(stmt.expression.callee),
+					t.isExpressionStatement(stmt) &&
+					t.isCallExpression(stmt.expression) &&
+					t.isSuper(stmt.expression.callee),
 			);
 
 			if (superStatementIndex !== -1) {

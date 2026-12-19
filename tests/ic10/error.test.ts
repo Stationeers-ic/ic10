@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { ValidateIc10Runner } from "@/index";
 
 describe("Errors", async () => {
