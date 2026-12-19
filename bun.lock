@@ -5,7 +5,7 @@
     "": {
       "name": "ic10",
       "dependencies": {
-        "@stationeers-ic/exact-ic10-math": "^1.1.1",
+        "@stationeers-ic/exact-ic10-math": "^1.1.3",
         "eventemitter3": "^5.0.4",
         "i18next": "^26.3.6",
         "uuid": "^14.0.1",
@@ -61,7 +61,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@stationeers-ic/exact-ic10-math": ["@stationeers-ic/exact-ic10-math@1.1.1", "", {}, "sha512-A8JnGRNMpi5RDa8ybeHCv9Ea7nOz4uy4J6D8wCOF97ia14+9raoVDWPjvHna23tMjsAiK9NBrUBPyEMiNnTndw=="],
+    "@stationeers-ic/exact-ic10-math": ["@stationeers-ic/exact-ic10-math@1.1.3", "", {}, "sha512-8RuMuqbVM3urmF83wALv95rw0/1eatVyiAbXnLwzBm6ANSvs3cJ4AmgtppdZV8M7OlfxRBbkcSWt3dRtapsfjw=="],
 
     "@types/babel__generator": ["@types/babel__generator@7.27.0", "", { "dependencies": { "@babel/types": "^7.0.0" } }, "sha512-ufFd2Xi92OAVPYsy+P4n7/U7e68fex0+Ee8gSG9KX7eo084CWiQ4sdxktvdl0bOPupXtVJPY19zk6EwWqUQ8lg=="],
 

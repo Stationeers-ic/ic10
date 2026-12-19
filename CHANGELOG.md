@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.16] - 2026-12-19
+
+### Changed
+
+- Build ESM, CommonJS, and UMD packages with Bun 1.5 library mode and publish the generated `dist` package
+- Replace Biome with Bun linting, formatting, and type checking
+- Updated `@stationeers-ic/exact-ic10-math` to 1.1.3
+
 ## [0.3.15] - 2026-12-18
 
 ### Added
