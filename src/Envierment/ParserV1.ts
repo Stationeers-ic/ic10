@@ -6,7 +6,15 @@ import type { PortType } from "@/Core/Device/DevicePorts";
 import { ItemEntity } from "@/Core/Device/DeviceSlots";
 import { Housing } from "@/Core/Housing";
 import { Network } from "@/Core/Network";
-import { type ItemHash, type ItemName, Items, Logics, Reagents } from "@/Defines/data";
+import {
+	type ItemHash,
+	type ItemName,
+	Items,
+	Logics,
+	type ReagentHash,
+	type ReagentName,
+	Reagents,
+} from "@/Defines/data";
 import { DeviceClassesByBase, DevicesByPrefabName } from "@/Devices";
 import type { Builer } from "@/Envierment/Builder";
 import { Ic10Runner } from "@/Ic10/Ic10Runner";
@@ -304,16 +312,27 @@ class SerializerV1 {
 					if (Items.hasKey(item.hash)) {
 						itemName = Items.getByKey(item.hash)!;
 					}
+					const reagents = this.serializeItemReagents(item);
 					slotsData.push({
 						index: slotIndex,
 						item: itemName,
 						amount: item.count,
+						reagents,
 					});
 				}
 			}
 		}
 
 		return slotsData.length > 0 ? slotsData : undefined;
+	}
+
+	private serializeItemReagents(item: ItemEntity): Array<{ name: ReagentName; amount: number }> | undefined {
+		const data: Array<{ name: ReagentName; amount: number }> = [];
+		for (const [hash, amount] of item.getReagents()) {
+			const name = Reagents.getByKey(hash as ReagentHash);
+			if (name && amount > 0) data.push({ name, amount });
+		}
+		return data.length > 0 ? data : undefined;
 	}
 
 	/**
@@ -632,6 +651,9 @@ class DeserializerV1 {
 
 			try {
 				const item = new ItemEntity(itemHash, slotData.amount);
+				for (const reagent of slotData.reagents ?? []) {
+					item.setReagent(reagent.name, reagent.amount);
+				}
 				slot.putItem(item, true);
 			} catch (error) {
 				throw new Error(

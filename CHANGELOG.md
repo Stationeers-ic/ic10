@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Fractional per-stack reagent composition for items such as Reagent Mix, including environment slot serialization and public ItemEntity accessors
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

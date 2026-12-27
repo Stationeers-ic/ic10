@@ -1,6 +1,6 @@
 import type { Device } from "@/Core/Device";
 import { DeviceScope, type DeviceScopeConstructor } from "@/Core/Device/DeviceScope";
-import { LogicSlot } from "@/Defines/data";
+import { LogicSlot, Reagents } from "@/Defines/data";
 import type { SlotsType } from "@/Defines/devices";
 import { BiMap } from "@/helpers";
 import { ErrorSeverity, RuntimeIc10Error } from "@/Ic10/Errors/Errors";
@@ -8,6 +8,7 @@ import i18n from "@/Languages/lang";
 
 export class ItemEntity {
 	private _propertiesRaw: Map<number, number> = new Map();
+	private _reagents: Map<number, number> = new Map();
 	private _count: number = 0;
 
 	constructor(
@@ -57,6 +58,35 @@ export class ItemEntity {
 			return this._propertiesRaw.get(propCode) ?? 0;
 		}
 		return 0;
+	}
+
+	public setReagent(reagent: number | string, amount: number): void {
+		let hash: number | undefined;
+		if (Reagents.hasKey(reagent)) {
+			hash = reagent as number;
+		} else if (Reagents.hasValue(reagent)) {
+			hash = Reagents.getByValue(reagent);
+		}
+		if (hash === undefined) throw new Error("unknown_reagent");
+		if (!Number.isFinite(amount) || amount < 0) throw new Error("invalid_reagent_amount");
+		if (amount === 0) {
+			this._reagents.delete(hash);
+		} else {
+			this._reagents.set(hash, amount);
+		}
+	}
+
+	public getReagent(reagent: number | string): number {
+		if (Reagents.hasKey(reagent)) return this._reagents.get(reagent as number) ?? 0;
+		if (Reagents.hasValue(reagent)) {
+			const hash = Reagents.getByValue(reagent);
+			return hash === undefined ? 0 : (this._reagents.get(hash) ?? 0);
+		}
+		return 0;
+	}
+
+	public getReagents(): Map<number, number> {
+		return new Map(this._reagents);
 	}
 }
 

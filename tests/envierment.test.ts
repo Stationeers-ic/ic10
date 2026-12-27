@@ -607,6 +607,52 @@ describe("ParserV1 - Device plugins", () => {
 	});
 });
 
+describe("ParserV1 - Item reagent composition", () => {
+	test("roundtrips fractional Reagent Mix composition", () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [],
+				networks: [],
+				devices: [
+					{
+						id: 1,
+						PrefabName: "StructureFurnace",
+						slots: [
+							{
+								index: 0,
+								item: "ItemReagentMix",
+								amount: 3,
+								reagents: [
+									{ name: "Iron", amount: 1.5 },
+									{ name: "Copper", amount: 1.5 },
+								],
+							},
+						],
+					},
+				],
+			}),
+		);
+
+		const serialized = builder.toData();
+		expect(serialized.devices[0].slots?.[0]?.reagents).toEqual([
+			{ name: "Iron", amount: 1.5 },
+			{ name: "Copper", amount: 1.5 },
+		]);
+
+		const restored = Builer.from(JSON.stringify(serialized));
+		const item = restored.Devices.get(1)?.slots?.getSlot(0)?.getItem();
+		expect(item?.getReagent("Iron")).toBe(1.5);
+		expect(item?.getReagent("Copper")).toBe(1.5);
+		expect(item?.getReagent("Gold")).toBe(0);
+
+		item?.setReagent("Copper", 0);
+		expect(item?.getReagent("Copper")).toBe(0);
+		expect(item?.getReagents().size).toBe(1);
+		expect(() => item?.setReagent("Missing", 1)).toThrow("unknown_reagent");
+	});
+});
+
 describe("Builer.from()", () => {
 	test("creates builder from JSON string", () => {
 		const json = JSON.stringify({

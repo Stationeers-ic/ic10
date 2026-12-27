@@ -1,5 +1,6 @@
 import {
 	array,
+	gtValue,
 	type InferOutput,
 	type Literal,
 	literal,
@@ -105,10 +106,16 @@ export const PinSchema = strictObject({
 
 // --- Slot Schema ---
 
+export const SlotReagentSchema = strictObject({
+	name: unionLiterals<ReagentName>(Reagents.values()),
+	amount: pipe(number(), gtValue(0)),
+});
+
 export const SlotSchema = strictObject({
 	index: pipe(number(), minValue(0)),
 	item: unionLiterals<ItemName>(Items.values()),
 	amount: pipe(number(), minValue(1)),
+	reagents: optional(array(SlotReagentSchema)),
 });
 
 // --- Reagent Schema ---
@@ -200,6 +207,7 @@ export type EnvSchema = InferOutput<typeof EnvSchema>;
 export type PortSchema = InferOutput<typeof PortSchema>;
 export type PropsSchema = InferOutput<typeof PropsSchema>;
 export type ChannelPropsSchema = InferOutput<typeof ChannelPropsSchema>;
+export type SlotReagentSchema = InferOutput<typeof SlotReagentSchema>;
 export type SlotSchema = InferOutput<typeof SlotSchema>;
 export type ReagentSchema = InferOutput<typeof ReagentSchema>;
 export type RegisterSchema = InferOutput<typeof RegisterSchema>;
