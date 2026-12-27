@@ -556,6 +556,57 @@ describe("ParserV1 - Roundtrip serialization", () => {
 	});
 });
 
+describe("ParserV1 - Device plugins", () => {
+	test("roundtrips ordered bindings for devices and housings", () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [{ id: 1, code: "yield" }],
+				networks: [],
+				devices: [
+					{
+						id: 1,
+						PrefabName: "StructureCircuitHousing",
+						chip: 1,
+						plugins: ["plugins/housing.cjs"],
+					},
+					{
+						id: 2,
+						PrefabName: "StructureFurnace",
+						plugins: ["plugins/furnace.cjs", "plugins/telemetry.cjs"],
+					},
+				],
+			}),
+		);
+
+		const serialized = builder.toData();
+		expect(serialized.devices[0].plugins).toEqual(["plugins/housing.cjs"]);
+		expect(serialized.devices[1].plugins).toEqual(["plugins/furnace.cjs", "plugins/telemetry.cjs"]);
+
+		const restored = Builer.from(JSON.stringify(serialized));
+		expect(restored.Devices.get(1)?.plugins).toEqual(["plugins/housing.cjs"]);
+		expect(restored.Devices.get(2)?.plugins).toEqual(["plugins/furnace.cjs", "plugins/telemetry.cjs"]);
+	});
+
+	test("defaults to an empty list and omits empty bindings during serialization", () => {
+		const builder = Builer.from(
+			JSON.stringify({
+				version: 1,
+				chips: [],
+				networks: [],
+				devices: [
+					{ id: 1, PrefabName: "StructureFurnace" },
+					{ id: 2, PrefabName: "StructureConsole", plugins: [] },
+				],
+			}),
+		);
+
+		expect(builder.Devices.get(1)?.plugins).toEqual([]);
+		expect(builder.Devices.get(2)?.plugins).toEqual([]);
+		expect(builder.toData().devices.every((device) => device.plugins === undefined)).toBe(true);
+	});
+});
+
 describe("Builer.from()", () => {
 	test("creates builder from JSON string", () => {
 		const json = JSON.stringify({

@@ -21,6 +21,7 @@ export type DeviceConstructor = {
 	hash: number;
 	network?: Network;
 	id?: number;
+	plugins?: string[];
 };
 
 /**
@@ -37,6 +38,7 @@ export abstract class Device {
 	public readonly rawData: (typeof DEVICES)[keyof typeof DEVICES];
 
 	private _id: number;
+	public plugins: string[];
 
 	protected readonly $errors: DeviceError;
 	protected readonly $ports: DevicePorts;
@@ -50,8 +52,9 @@ export abstract class Device {
 	 * @param network - сеть, к которой принадлежит устройство
 	 * @param hash - хэш типа устройства
 	 */
-	public constructor({ network, hash, id, name }: DeviceConstructor) {
+	public constructor({ network, hash, id, name, plugins }: DeviceConstructor) {
 		this._id = id ?? crc32(uuidv4()); // Генерация уникального ID
+		this.plugins = [...(plugins ?? [])];
 		this.hash = hash;
 		this.rawData = DEVICES[this.hash]; // Получение данных устройства по хэшу
 

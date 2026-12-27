@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- Per-device plugin bindings in environment schemas and public device behavior contracts for debugger hosts
+
 ## [0.3.17] - 2026-12-19
 
 ### Changed

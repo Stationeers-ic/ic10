@@ -148,6 +148,7 @@ const BaseDeviceSchema = {
 	props: optional(array(PropsSchema)),
 	slots: optional(array(SlotSchema)),
 	reagents: optional(array(ReagentSchema)),
+	plugins: optional(array(pipe(string(), minLength(1)))),
 };
 
 export const HousingSchema = strictObject({

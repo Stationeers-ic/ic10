@@ -219,6 +219,7 @@ class SerializerV1 {
 			name: device.name.toString(),
 			ports: this.serializeDevicePorts(device),
 			props: this.serializeDeviceProps(device),
+			plugins: device.plugins.length > 0 ? [...device.plugins] : undefined,
 		};
 
 		// Housing устройства содержат IC10 код
@@ -529,7 +530,7 @@ class DeserializerV1 {
 
 	private createRegularDevice(deviceSchema: DeviceSchema): Device {
 		const DeviceClass = this.findDeviceClass(deviceSchema.PrefabName);
-		return new DeviceClass({ id: deviceSchema.id });
+		return new DeviceClass({ id: deviceSchema.id, plugins: deviceSchema.plugins });
 	}
 
 	private createHousingDevice(deviceSchema: HousingSchema): Housing {
@@ -555,7 +556,7 @@ class DeserializerV1 {
 				);
 			}
 		}
-		return new HousingClass({ chip: chip, id: deviceSchema.id });
+		return new HousingClass({ chip: chip, id: deviceSchema.id, plugins: deviceSchema.plugins });
 	}
 
 	private connectDevicePorts(device: Device, deviceSchema: DeviceSchema): void {
