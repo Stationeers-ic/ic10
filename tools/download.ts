@@ -178,7 +178,7 @@ async function downloadDevices() {
 	const dataJson = JSON5.parse(dataOutput);
 	const items: Record<string, any> = {};
 	responseData.data
-		.filter((item: any) => item.logics.length > 0)
+		.filter((item: any) => Array.isArray(item.logics))
 		.forEach((item: any) => {
 			items[item.id] = item;
 		});
