@@ -1,5 +1,5 @@
 import { GROUPED_CONSTS } from "@/Defines/consts";
-import DEVICES from "@/Defines/devices";
+import DEVICES, { DEVICE_HASHES } from "@/Defines/devices";
 import ITEMS from "@/Defines/items";
 import REAGENTS from "@/Defines/reagents";
 import { BiMap } from "@/helpers";
@@ -32,11 +32,9 @@ export type DeviceHash = {
 	[K in keyof typeof DEVICES]: (typeof DEVICES)[K] extends { PrefabHash: infer H } ? H : never;
 }[keyof typeof DEVICES];
 
-type DeviceName = (typeof DEVICES)[keyof typeof DEVICES]["PrefabName"];
-
 // Использование
 export const Reagents = new BiMap<ReagentHash, ReagentName>();
-export const Devices = new BiMap<Exclude<DeviceHash, null>, Exclude<DeviceName, null>>();
+export const Devices = new BiMap<number, string>();
 export const Items = new BiMap<ItemHash, ItemName>();
 REAGENTS.forEach((reagent) => {
 	if (reagent.hash) {
@@ -48,9 +46,12 @@ ITEMS.forEach((item) => {
 		Items.set(item.PrefabHash, item.PrefabName);
 	}
 });
+Object.entries(DEVICE_HASHES).forEach(([hash, name]) => {
+	Devices.set(Number(hash), name);
+});
 Object.entries(DEVICES).forEach(([_, device]) => {
-	if (device.PrefabHash) {
-		Devices.set(device.PrefabHash, device.PrefabName as Exclude<DeviceName, null>);
+	if (device.PrefabHash && device.PrefabName) {
+		Devices.set(device.PrefabHash, device.PrefabName);
 	}
 });
 

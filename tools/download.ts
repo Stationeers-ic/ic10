@@ -172,8 +172,10 @@ async function downloadDevices() {
 
 	// Загружаем теги
 	const tagsOutput = await downloadWithProgress("https://assets.ic10.dev/tags.json", "TAGS");
+	const dataOutput = await downloadWithProgress("https://assets.ic10.dev/languages/EN/data.json", "DATA");
 	const responseData = JSON5.parse(output);
 	const tagsData = JSON5.parse(tagsOutput);
+	const dataJson = JSON5.parse(dataOutput);
 	const items: Record<string, any> = {};
 	responseData.data
 		.filter((item: any) => item.logics.length > 0)
@@ -181,15 +183,35 @@ async function downloadDevices() {
 			items[item.id] = item;
 		});
 
+	// В devices.json попадают только устройства с HasLogic; Logic Mirror и Logic Transmitter имеют динамическую логику
+	const deviceHashes: Record<string, string> = {};
+	(Object.values(dataJson) as any[])
+		.filter(
+			(item) =>
+				item?.PrefabHash != null &&
+				item?.PrefabName != null &&
+				Array.isArray(item.tags) &&
+				(item.tags.includes("HasLogic") || item.tags.includes("Connectable")),
+		)
+		.sort((a, b) => a.PrefabHash - b.PrefabHash)
+		.forEach((item) => {
+			deviceHashes[item.PrefabHash] = item.PrefabName;
+		});
+
 	// Генерация AST для файла TypeScript
-	const ast = generateDevicesAST(items, responseData, tagsData);
+	const ast = generateDevicesAST(items, responseData, tagsData, deviceHashes);
 	const { code } = generate(ast as any);
 
 	fs.writeFileSync(dataPath, code);
 	console.log(`Файл ${dataPath} успешно создан!`);
 }
 
-function generateDevicesAST(items: Record<string, any>, responseData: any, tagsData: any) {
+function generateDevicesAST(
+	items: Record<string, any>,
+	responseData: any,
+	tagsData: any,
+	deviceHashes: Record<string, string>,
+) {
 	// Создаем массив объявлений для файла
 	const declarations: t.Statement[] = [];
 
@@ -204,6 +226,21 @@ function generateDevicesAST(items: Record<string, any>, responseData: any, tagsD
 		),
 	]);
 	declarations.push(t.exportNamedDeclaration(devicesVariable));
+
+	const deviceHashesVariable = t.variableDeclaration("const", [
+		t.variableDeclarator(
+			Object.assign(t.identifier("DEVICE_HASHES"), {
+				typeAnnotation: t.tsTypeAnnotation(
+					t.tsTypeReference(
+						t.identifier("Record"),
+						t.tsTypeParameterInstantiation([t.tsNumberKeyword(), t.tsStringKeyword()]),
+					),
+				),
+			}),
+			t.tsAsExpression(t.valueToNode(deviceHashes), t.tsTypeReference(t.identifier("any"))),
+		),
+	]);
+	declarations.push(t.exportNamedDeclaration(deviceHashesVariable));
 
 	// 2. Добавляем экспорт по умолчанию
 	const defaultExport = t.exportDefaultDeclaration(t.identifier("DEVICES"));

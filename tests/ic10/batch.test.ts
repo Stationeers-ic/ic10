@@ -2,7 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import { createRunner, runInstructionTest } from "@tests/helpers";
 
+import { Devices } from "@/Defines/data";
 import { StructureLogicSorter } from "@/Devices/StructureLogicSorter";
+import { ValidateIc10Runner } from "@/Ic10/Ic10Runner";
 
 describe("Пакетное чтение без совпадений и бесконечности", () => {
 	test("lb/lbn без устройств возвращают значения по batchMode", async () => {
@@ -83,5 +85,26 @@ describe("Пакетное чтение без совпадений и беск�
 		await foundRunner.run();
 		expect(foundRunner.realContext.getRegister(1)).toBe(10);
 		expect(foundRunner.realContext.getRegister(4)).toBe(1);
+	});
+});
+
+describe("Хеш устройства для batch-инструкций", () => {
+	test("хеш Logic Mirror и других устройств без статического списка логики считается валидным", async () => {
+		expect(Devices.getByKey(2096189278)).toBe("StructureLogicMirror");
+		expect(Devices.getByKey(-693235651)).toBe("StructureLogicTransmitter");
+
+		const errors = await ValidateIc10Runner.validate(
+			[
+				"define DEV_LIQUID_ANLYZER 2096189278",
+				"sb DEV_LIQUID_ANLYZER On 1",
+				'lbn r0 HASH("StructureLogicMirror") HASH("mirror") On Average',
+			].join("\n"),
+		);
+		expect(errors).toEqual([]);
+	});
+
+	test("неизвестный хеш устройства по-прежнему отклоняется", async () => {
+		const errors = await ValidateIc10Runner.validate("sb 999999999 On 1");
+		expect(errors.some((error) => error.message === "Invalid argument must be valid device Hash")).toBe(true);
 	});
 });
