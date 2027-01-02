@@ -63,9 +63,9 @@ const BaseConfigs = {
 	},
 	Enum: {
 		canBeLabel: false,
-		canBeAlias: false,
+		canBeAlias: true,
 		canBeConst: true,
-		canBeDefine: false,
+		canBeDefine: true,
 	},
 };
 

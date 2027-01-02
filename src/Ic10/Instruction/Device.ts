@@ -891,6 +891,11 @@ export class LbInstruction extends Instruction {
 				code: [`lb r0 HASH("StructureConsole") Setting Count`],
 				expected: [{ type: "register", register: 0, value: 0 }],
 			},
+			{
+				devices,
+				code: ['alias m r3\nmove m 4\nlb r0 HASH("StructureConsole") Setting m'],
+				expected: [{ type: "register", register: 0, value: 2 }],
+			},
 		];
 	}
 
