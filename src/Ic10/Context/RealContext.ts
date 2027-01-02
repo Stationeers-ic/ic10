@@ -80,7 +80,7 @@ abstract class ExecutionBase extends Context implements IExecutionContext {
 			return;
 		}
 
-		this.setRegister(raValue, originalLine);
+		this.setRegister(raValue, originalLine + 1);
 	}
 
 	private updateLineIndex(index?: number): void {
@@ -255,8 +255,6 @@ abstract class DeviceHelpers extends MemoryBase {
 	}
 
 	protected calculateBatchResult(values: number[], mode: number): number {
-		if (values.length === 0) return 0;
-
 		if (!LogicBatchMethod.hasValue(mode)) {
 			this.addError(
 				new RuntimeIc10Error({
@@ -269,6 +267,18 @@ abstract class DeviceHelpers extends MemoryBase {
 		}
 
 		const method = LogicBatchMethod.getByValue(mode);
+
+		if (values.length === 0) {
+			switch (method) {
+				case "Average":
+					return NaN;
+				case "Maximum":
+					return -Infinity;
+				default:
+					return 0;
+			}
+		}
+
 		switch (method) {
 			case "Average":
 				return values.reduce((sum, value) => sum + value, 0) / values.length;

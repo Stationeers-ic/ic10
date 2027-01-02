@@ -43,8 +43,8 @@ describe("jsThing", () => {
 		expect(jsThing(-0)).toBe(0);
 	});
 
-	test("converts -Infinity to Infinity", () => {
-		expect(jsThing(-Infinity)).toBe(Infinity);
+	test("keeps -Infinity unchanged", () => {
+		expect(jsThing(-Infinity)).toBe(-Infinity);
 	});
 
 	test("returns normal numbers unchanged", () => {

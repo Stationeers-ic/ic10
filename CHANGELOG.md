@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Empty `lb`, `lbn`, `lbs`, and `lbns` batch reads now match the game per batch mode (`Average` returns `NaN`, `Maximum` returns `-Infinity`/`ninf`, `Sum`/`Minimum`/`Count` return `0`), and invalid batch modes still report an error when no devices match (issue #26)
+- `ninf` constant now evaluates to `-Infinity` instead of `+Infinity` (issue #26)
+- `jal` and branch-and-link instructions now store the next line index in `ra` instead of the jumping instruction's own line (issue #26)
+
 ## [0.5.1] - 2027-01-02
 
 ### Fixed

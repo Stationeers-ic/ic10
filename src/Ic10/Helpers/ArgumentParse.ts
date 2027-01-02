@@ -19,7 +19,6 @@ export const str = /^STR\("(?<str>.+)"\)$/;
  */
 export function jsThing(value: number): number {
 	if (Object.is(value, -0)) return 0;
-	if (Object.is(value, -Infinity)) return Infinity;
 	return value;
 }
 

@@ -568,6 +568,26 @@ export class lbnInstruction extends Instruction {
 				code: ['lbn r0 HASH("a1") HASH("missing") Setting Count'],
 				expected: [{ type: "register", register: 0, value: 0 }],
 			},
+			{
+				devices,
+				code: ['lbn r0 HASH("a1") HASH("missing") Setting Average'],
+				expected: [{ type: "register", register: 0, value: NaN }],
+			},
+			{
+				devices,
+				code: ['lbn r0 HASH("a1") HASH("missing") Setting Sum'],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
+			{
+				devices,
+				code: ['lbn r0 HASH("a1") HASH("missing") Setting Minimum'],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
+			{
+				devices,
+				code: ['lbn r0 HASH("a1") HASH("missing") Setting Maximum'],
+				expected: [{ type: "register", register: 0, value: -Infinity }],
+			},
 		];
 	}
 
@@ -890,6 +910,26 @@ export class LbInstruction extends Instruction {
 				devices: [],
 				code: [`lb r0 HASH("StructureConsole") Setting Count`],
 				expected: [{ type: "register", register: 0, value: 0 }],
+			},
+			{
+				devices: [],
+				code: [`lb r0 HASH("StructureConsole") Setting Average`],
+				expected: [{ type: "register", register: 0, value: NaN }],
+			},
+			{
+				devices: [],
+				code: [`lb r0 HASH("StructureConsole") Setting Sum`],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
+			{
+				devices: [],
+				code: [`lb r0 HASH("StructureConsole") Setting Minimum`],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
+			{
+				devices: [],
+				code: [`lb r0 HASH("StructureConsole") Setting Maximum`],
+				expected: [{ type: "register", register: 0, value: -Infinity }],
 			},
 			{
 				devices,

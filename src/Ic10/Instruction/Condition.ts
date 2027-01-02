@@ -678,11 +678,10 @@ export class BeqalInstruction extends makeBinarySet(BinaryBranchAndLinkInstructi
 		if (typeof isProd !== "undefined" && isProd) {
 			return [];
 		}
-		// Оставляем как в оригинале из-за специфики RA/nextLineIndex
 		return [
 			{
 				code: `move r0 1\nmove r1 1\nbeqal r0 r1 4\nmove r2 1\nmove r3 1`,
-				expected: [expectReg(RA, 2), expectReg(2, 0), expectReg(3, 1)],
+				expected: [expectReg(RA, 3), expectReg(2, 0), expectReg(3, 1)],
 			},
 			{
 				code: `move r0 1\nmove r1 2\nbeqal r0 r1 4\nmove r2 1\nmove r3 1`,
