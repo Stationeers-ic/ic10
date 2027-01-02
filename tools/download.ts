@@ -12,7 +12,9 @@ console.log("🚀 Generating download...");
 const missingMode = process.argv.includes("--missing");
 
 export async function downloadWithProgress(url: string, varName: string) {
-	const { headers } = await axios.head(url);
+	// assets.ic10.dev стоит за Cloudflare с суточным кэшем — обходим его через уникальный query-параметр
+	const freshUrl = `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
+	const { headers } = await axios.head(freshUrl);
 	const totalLength = parseInt(headers["content-length"] as string, 10);
 
 	const bar = new cliProgress.SingleBar(
@@ -24,7 +26,7 @@ export async function downloadWithProgress(url: string, varName: string) {
 
 	bar.start(totalLength, 0);
 
-	const response = await axios.get(url, { responseType: "stream" });
+	const response = await axios.get(freshUrl, { responseType: "stream" });
 
 	let data = "";
 	let receivedLength = 0;

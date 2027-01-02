@@ -11328,7 +11328,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 0,
 		image: "/images/1/a/1a6cf1d46b5891b9c3f7c352d509c68f.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Data Input", "Pipe Liquid Output", "Power Input", "Chute Input"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -21633,7 +21633,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/8/d/8d0d11e1fbbaf89f56221c68b8573907.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Connection", "Pipe Input", "Pipe Input 2", "Pipe Output", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -24962,6 +24962,25 @@ export const DEVICES: DevicesType = {
 				permissions: ["Read"],
 			},
 		],
+	},
+	"2096189278": {
+		id: 2096189278,
+		Title: "Logic Mirror",
+		Key: "StructureLogicMirror",
+		PrefabName: "StructureLogicMirror",
+		PrefabHash: 2096189278,
+		hasChip: false,
+		deviceConnectCount: 0,
+		image: "/images/7/f/7fb06a2461515b42292ef68d59c2a4c8.png",
+		mods: [],
+		connections: ["Data Input", "Data Output", "Connection"],
+		hasMemory: false,
+		memoryAccess: null,
+		memorySize: null,
+		logicInstructions: [],
+		slots: [],
+		tags: ["Buildable", "Connectable", "Electric", "HasImage", "HasPrefab", "Paintable", "Structure"],
+		logics: [],
 	},
 	"2099900163": {
 		id: 2099900163,
@@ -29504,7 +29523,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/6/1/61a01c955b27562b4fb27508273aba5f.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Connection", "Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -33828,7 +33847,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/3/73f6b08862c2b569e42c662739d9e78f.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: [
 			"Connection",
 			"Connection",
@@ -35991,7 +36010,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/d/7ddae25176ae34aa2eb52abcad770565.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Connection", "Pipe Liquid Input", "Pipe Output", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -36618,7 +36637,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/3/b/3b03a44e3c9c218affa1ce1886d448aa.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Connection", "Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -37143,7 +37162,7 @@ export const DEVICES: DevicesType = {
 		hasChip: true,
 		deviceConnectCount: 2,
 		image: "/images/7/d/7dd09fbc4a7933dd47860e891b4913c5.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Connection", "Pipe Liquid Input", "Pipe Liquid Output", "Pipe Liquid Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -41731,6 +41750,25 @@ export const DEVICES: DevicesType = {
 				permissions: ["Read"],
 			},
 		],
+	},
+	"-693235651": {
+		id: -693235651,
+		Title: "Logic Transmitter",
+		Key: "StructureLogicTransmitter",
+		PrefabName: "StructureLogicTransmitter",
+		PrefabHash: -693235651,
+		hasChip: false,
+		deviceConnectCount: 0,
+		image: "/images/d/6/d6f723e219475f8f26b7880eeef1474c.png",
+		mods: ["Passive", "Active"],
+		connections: ["Data Input", "Data Input", "Data Input", "Connection"],
+		hasMemory: false,
+		memoryAccess: null,
+		memorySize: null,
+		logicInstructions: [],
+		slots: [],
+		tags: ["Buildable", "Connectable", "Electric", "HasImage", "HasMode", "HasPrefab", "Paintable", "Structure"],
+		logics: [],
 	},
 	"-1326019434": {
 		id: -1326019434,
@@ -47115,7 +47153,7 @@ export const DEVICES: DevicesType = {
 		hasChip: false,
 		deviceConnectCount: 0,
 		image: "/images/3/7/37da2e11f988bdebbde7243d6cd205d5.png",
-		mods: ["Idle", "Active"],
+		mods: ["\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D", "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"],
 		connections: ["Pipe Input", "Pipe Output", "Pipe Waste", "Connection"],
 		hasMemory: false,
 		memoryAccess: null,
@@ -55767,6 +55805,7 @@ export type ModsType = (
 	| "Outward"
 	| "Oxite"
 	| "Pa"
+	| "Passive"
 	| "PathToTarget"
 	| "Percent"
 	| "PollutantsDetected"
@@ -55816,6 +55855,8 @@ export type ModsType = (
 	| "Whole Note"
 	| "XNOR"
 	| "XOR"
+	| "\u0410\u043A\u0442\u0438\u0432\u0435\u043D"
+	| "\u041D\u0435\u0430\u043A\u0442\u0438\u0432\u0435\u043D"
 )[];
 export type HasMemoryType = boolean | null;
 export type TagsType = (

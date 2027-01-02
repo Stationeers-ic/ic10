@@ -236,6 +236,7 @@ import { StructureLogicMath } from "./StructureLogicMath";
 import { StructureLogicMathUnary } from "./StructureLogicMathUnary";
 import { StructureLogicMemory } from "./StructureLogicMemory";
 import { StructureLogicMinMax } from "./StructureLogicMinMax";
+import { StructureLogicMirror } from "./StructureLogicMirror";
 import { StructureLogicPidController } from "./StructureLogicPidController";
 import { StructureLogicReader } from "./StructureLogicReader";
 import { StructureLogicReagentReader } from "./StructureLogicReagentReader";
@@ -247,6 +248,7 @@ import { StructureLogicSlotReader } from "./StructureLogicSlotReader";
 import { StructureLogicSorter } from "./StructureLogicSorter";
 import { StructureLogicSwitch } from "./StructureLogicSwitch";
 import { StructureLogicSwitch2 } from "./StructureLogicSwitch2";
+import { StructureLogicTransmitter } from "./StructureLogicTransmitter";
 import { StructureLogicWriter } from "./StructureLogicWriter";
 import { StructureLogicWriterSwitch } from "./StructureLogicWriterSwitch";
 import { StructureManualFloorHatch } from "./StructureManualFloorHatch";
@@ -627,6 +629,7 @@ export const DeviceClasses = [
 	StructureLogicMathUnary,
 	StructureLogicMemory,
 	StructureLogicMinMax,
+	StructureLogicMirror,
 	StructureLogicPidController,
 	StructureLogicReader,
 	StructureLogicReagentReader,
@@ -638,6 +641,7 @@ export const DeviceClasses = [
 	StructureLogicSorter,
 	StructureLogicSwitch,
 	StructureLogicSwitch2,
+	StructureLogicTransmitter,
 	StructureLogicWriter,
 	StructureLogicWriterSwitch,
 	StructureManualFloorHatch,
@@ -1026,6 +1030,7 @@ export const DeviceClassesByBase = {
 		StructureLogicMathUnary: StructureLogicMathUnary,
 		StructureLogicMemory: StructureLogicMemory,
 		StructureLogicMinMax: StructureLogicMinMax,
+		StructureLogicMirror: StructureLogicMirror,
 		StructureLogicPidController: StructureLogicPidController,
 		StructureLogicReader: StructureLogicReader,
 		StructureLogicReagentReader: StructureLogicReagentReader,
@@ -1037,6 +1042,7 @@ export const DeviceClassesByBase = {
 		StructureLogicSorter: StructureLogicSorter,
 		StructureLogicSwitch: StructureLogicSwitch,
 		StructureLogicSwitch2: StructureLogicSwitch2,
+		StructureLogicTransmitter: StructureLogicTransmitter,
 		StructureLogicWriter: StructureLogicWriter,
 		StructureLogicWriterSwitch: StructureLogicWriterSwitch,
 		StructureManualFloorHatch: StructureManualFloorHatch,
@@ -1417,6 +1423,7 @@ export const DevicesByPrefabName = {
 	StructureLogicMathUnary: StructureLogicMathUnary,
 	StructureLogicMemory: StructureLogicMemory,
 	StructureLogicMinMax: StructureLogicMinMax,
+	StructureLogicMirror: StructureLogicMirror,
 	StructureLogicPidController: StructureLogicPidController,
 	StructureLogicReader: StructureLogicReader,
 	StructureLogicReagentReader: StructureLogicReagentReader,
@@ -1428,6 +1435,7 @@ export const DevicesByPrefabName = {
 	StructureLogicSorter: StructureLogicSorter,
 	StructureLogicSwitch: StructureLogicSwitch,
 	StructureLogicSwitch2: StructureLogicSwitch2,
+	StructureLogicTransmitter: StructureLogicTransmitter,
 	StructureLogicWriter: StructureLogicWriter,
 	StructureLogicWriterSwitch: StructureLogicWriterSwitch,
 	StructureManualFloorHatch: StructureManualFloorHatch,
