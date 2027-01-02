@@ -278,6 +278,8 @@ abstract class DeviceHelpers extends MemoryBase {
 				return Math.min(...values);
 			case "Sum":
 				return values.reduce((sum, value) => sum + value, 0);
+			case "Count":
+				return values.length;
 			default:
 				return 0;
 		}

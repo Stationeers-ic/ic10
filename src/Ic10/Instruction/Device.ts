@@ -561,6 +561,13 @@ export class lbnInstruction extends Instruction {
 			makeTest(0, "Maximum", max),
 			makeTest(0, "Minimum", min),
 			makeTest(3, "Average", avg),
+			makeTest(0, "Count", values.length),
+			makeTest(0, "4", values.length),
+			{
+				devices,
+				code: ['lbn r0 HASH("a1") HASH("missing") Setting Count'],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
 		];
 	}
 
@@ -687,6 +694,8 @@ export class LbnsInstruction extends Instruction {
 			makeTest(0, "Maximum", max),
 			makeTest(0, "Minimum", min),
 			makeTest(3, "Average", avg),
+			makeTest(0, "Count", values.length),
+			makeTest(0, "4", values.length),
 		];
 	}
 
@@ -748,6 +757,8 @@ export class LbsInstruction extends Instruction {
 			makeTest(0, "Maximum", max),
 			makeTest(0, "Minimum", min),
 			makeTest(3, "Average", avg),
+			makeTest(0, "Count", values.length),
+			makeTest(0, "4", values.length),
 		];
 	}
 
@@ -868,6 +879,18 @@ export class LbInstruction extends Instruction {
 			makeTest(0, "Maximum", max),
 			makeTest(0, "Minimum", min),
 			makeTest(3, "Average", avg),
+			makeTest(0, "Count", values.length),
+			makeTest(0, "4", values.length),
+			{
+				devices: [...devices, { id: 3, device: new StructureAutolathe({}) }],
+				code: [`lb r0 HASH("StructureConsole") Setting Count`],
+				expected: [{ type: "register", register: 0, value: 2 }],
+			},
+			{
+				devices: [],
+				code: [`lb r0 HASH("StructureConsole") Setting Count`],
+				expected: [{ type: "register", register: 0, value: 0 }],
+			},
 		];
 	}
 

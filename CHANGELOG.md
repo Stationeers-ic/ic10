@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Implemented `Count` batch mode (`batchMode = 4`) for `lb`, `lbn`, `lbs`, and `lbns`; previously it fell through to the default branch and returned 0
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
