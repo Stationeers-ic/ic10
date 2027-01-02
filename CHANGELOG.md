@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.5.2] - 2027-01-02
+
+### Added
+
+- Added `StructureLogicMirror` and `StructureLogicTransmitter` to the device catalog and generated device classes; the device hash lookup now also covers other connectable structures without a static logic list
 
 ### Fixed
 
